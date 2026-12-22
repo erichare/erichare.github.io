@@ -25,8 +25,8 @@ research and forensic statistics.
 ### Software Engineer, IBM (Developer and Operator Experience)
 *August 2025 to present. Remote (Seattle area).*
 
-- Core maintainer of [Langflow](https://github.com/langflow-ai/langflow) (147k+ GitHub stars), with
-  324+ commits across 73+ active weeks and 240+ merged PRs.
+- Core maintainer of [Langflow](https://github.com/langflow-ai/langflow) (150k+ GitHub stars), with more
+  than 1,400 merged PRs.
 - Built the **Langflow SDK and Flow DevOps API Toolkit** (PR #12245), which gives developers one way to
   manage flows, runs and deployments from code.
 - Contribute to [AI Workbench](https://github.com/datastax/ai-workbench), a self-hosted application for
@@ -56,7 +56,7 @@ research and forensic statistics.
 
 - Built reference "daisies" (serverless Python cloud functions) for YOLO object detection,
   time-series forecasting with Prophet, sentiment analysis, PCA, PDF extraction and more.
-- Wrote most of the platform's engineering blog, on end-to-end pipelines, calling daisies from R,
+- Wrote some of the platform's engineering blog, on end-to-end pipelines, calling daisies from R,
   sentiment analysis, YOLO and the Daisi Chain.
 
 ### Chief Data Scientist, Omni Analytics Group
@@ -111,10 +111,8 @@ Full list at [/publications](/publications).
 - **[langflow-ai/langflow](https://github.com/langflow-ai/langflow)**: core maintainer.
 - **[datastax/ai-workbench](https://github.com/datastax/ai-workbench)**: contributor to this workbench for
   building retrieval on Astra.
-- **[Aeroza](https://github.com/erichare/aeroza)**: a weather API with radar, geospatial queries, streaming
-  and nowcasting.
-- **[bulletr](https://github.com/erichare/bulletr)**: R package for matching bullet striations.
-  (Archived on CRAN in 2025 and actively maintained on GitHub.)
+- **[Verity](https://github.com/erichare/verity)**: an engine that compares 3-D scans of bullets, cartridge
+  cases and toolmarks and reports calibrated likelihood ratios.
 - **[bulletxtrctr](https://github.com/erichare/bulletxtrctr)**: feature extraction from 3-D bullet scans.
 - **[OmniacsDAO](https://github.com/OmniacsDAO)**: R and Python tools for Numerai, Uniswap and Aave.
 

@@ -1,6 +1,6 @@
 # Eric Hare
 
-> Eric Hare runs JEStats (J&E Consulting) with his partner in Lake Stevens, WA. The studio provides data analysis, website design and management, print and social graphics, and AI integrations, and builds open developer tools. Eric is also a software engineer and statistician, a core Langflow maintainer at IBM, and creator of Verity and Aeroza. PhD in Statistics and Computer Science from Iowa State University (2017).
+> Eric Hare runs JEStats (J&E Consulting) with his partner in Lake Stevens, WA. The studio provides data analysis, website design and management, print and social graphics, and AI integrations, and builds open developer tools. Eric is also a software engineer and statistician, a core Langflow maintainer at IBM, and creator of Verity. PhD in Statistics and Computer Science from Iowa State University (2017).
 
 ## JEStats
 
@@ -26,7 +26,6 @@
 - [Verity](https://erichare.me/projects/verity) — open forensic surface comparison through calibrated, transparent likelihood ratios. Repository: https://github.com/erichare/verity
 - [Astra DB Data API](https://erichare.me/projects/astra-data-api) — IBM / DataStax. Contributor to the HTTP/JSON data plane in front of Astra DB: Unstructured integration, portal ingestion backend, and the astrapy Python client.
 - [AI Workbench](https://erichare.me/projects/ai-workbench) — DataStax / open-source. Self-hosted product surface for building, inspecting, and operating retrieval-backed AI applications on DataStax Astra. Repository: https://github.com/datastax/ai-workbench
-- [Aeroza](https://erichare.me/projects/aeroza) — open-source weather platform for real-time radar, geospatial queries, streaming APIs, signed webhooks, nowcasting, and forecast verification. Repository: https://github.com/erichare/aeroza
 - [PhD research — bullet matching](https://erichare.me/phd) — PhD dissertation + CSAFE research on automated forensic bullet striation matching. R packages: bulletr, bulletxtrctr.
 - [Daisi](https://erichare.me/projects/daisi) — Serverless Python cloud functions for scientific computing (2019–2022).
 - [Omni Analytics & OmniacsDAO](https://erichare.me/projects/omniacsdao) — Chief Data Scientist 2017–2021. Open-source Shiny and DeFi tooling.

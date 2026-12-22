@@ -1,7 +1,7 @@
 {
   "name": "Eric Hare",
   "short_name": "Eric Hare",
-  "description": "Software engineer and statistician. Core Langflow maintainer at IBM; creator of Verity and Aeroza.",
+  "description": "Software engineer and statistician. Core Langflow maintainer at IBM; creator of Verity.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
