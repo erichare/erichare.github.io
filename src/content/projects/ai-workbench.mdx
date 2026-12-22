@@ -1,7 +1,7 @@
 ---
 title: "AI Workbench"
 tagline: "A self-hosted workspace for AI apps that search your own documents, built on Astra DB."
-summary: "Astra-backed RAG tooling: workspaces, knowledge bases, ingest, retrieval experiments, agents, MCP, and a production TypeScript HTTP runtime."
+summary: "A self-hosted workspace for building AI apps on Astra DB, with document ingest, retrieval experiments, agents and MCP."
 role: "Contributor"
 period: "2026 to present"
 stack: ["TypeScript", "React", "Hono", "Astra DB", "OpenAPI", "Docker"]
@@ -17,41 +17,41 @@ links:
     href: "https://github.com/datastax/ai-workbench/pulls?q=is%3Apr+author%3Aerichare"
 ---
 
-AI Workbench is an open-source, self-hosted interface for teams building retrieval-backed AI
-applications on **DataStax Astra**. It brings the operational pieces into one product surface:
-workspaces, knowledge bases, document ingest, chunking, embedding and reranking services, API keys,
-retrieval experiments, agents, and MCP.
+AI Workbench is an open-source, self-hosted interface for teams that build AI applications on
+**DataStax Astra** and want them to retrieve from their own documents. It puts workspaces, knowledge
+bases, document ingest, chunking, embedding and reranking services, API keys, retrieval experiments,
+agents and MCP in one place.
 
-The public repository describes the **TypeScript runtime** as the production ship path today. It
-bundles the UI and implements the full `/api/v1/*` contract in one Docker image. Python and Java
-runtimes are present as preview scaffolds so the cross-runtime API contract can be tested as those
-implementations mature.
+The **TypeScript runtime** is the one meant for production today. It bundles the UI and implements the
+full `/api/v1/*` contract in one Docker image. There are also preview versions in Python and Java, so
+that the API contract can be tested across runtimes as those mature.
 
-## Product surface
+## How it's organized
 
-The core model is workspace-first. A workspace owns the knowledge bases, documents, jobs,
-credentials, services, agents, and API keys that belong together. A knowledge base owns its Astra
-collection end to end, including the chunking, embedding, and optional reranking services that feed
-it.
+Everything belongs to a workspace, including knowledge bases, documents, jobs, credentials, services,
+agents and API keys. A knowledge base owns its Astra collection from end to end, along with the
+chunking, embedding and optional reranking services that feed it.
 
-That gives the UI a practical shape:
+In the UI you can:
 
-- create or attach Astra-backed knowledge bases;
-- ingest raw text or files and track synchronous or asynchronous job state;
-- run text, vector, hybrid, and reranked retrieval in the browser;
-- configure workspace-scoped services and API keys;
-- define retrieval-grounded agents and expose the workspace through MCP when enabled.
+- create or attach knowledge bases that are backed by Astra
+- ingest raw text or files, and track jobs whether they run synchronously or asynchronously
+- run text, vector, hybrid and reranked retrieval in the browser
+- configure services and API keys for each workspace
+- define agents that ground their answers in retrieval, and expose the workspace through MCP when it's
+  enabled
 
 ## What I work on
 
-My contributions have spanned the runtime, UI, test harness, and production hardening work. Recent
-public PRs include file ingest support ([#192](https://github.com/datastax/ai-workbench/pull/192),
+I've contributed to the runtime, the UI, the test harness and the work of getting it ready for
+production. Recent public PRs cover file ingest
+([#192](https://github.com/datastax/ai-workbench/pull/192),
 [#193](https://github.com/datastax/ai-workbench/pull/193)), authentication and observability
-work ([#196](https://github.com/datastax/ai-workbench/pull/196),
-[#197](https://github.com/datastax/ai-workbench/pull/197)), conformance coverage
-([#198](https://github.com/datastax/ai-workbench/pull/198)), and control-plane cleanup
+([#196](https://github.com/datastax/ai-workbench/pull/196),
+[#197](https://github.com/datastax/ai-workbench/pull/197)), conformance tests
+([#198](https://github.com/datastax/ai-workbench/pull/198)) and control-plane cleanup
 ([#199](https://github.com/datastax/ai-workbench/pull/199)).
 
-The work is close to the kind of developer product I like: a clear UI, a stable HTTP contract,
-direct Astra integration, and enough conformance testing that the implementation can keep evolving
+This is close to the kind of developer product I like. The UI is clear, the HTTP contract is stable, it
+talks to Astra directly, and there is enough conformance testing that the implementation can change
 without surprising its users.

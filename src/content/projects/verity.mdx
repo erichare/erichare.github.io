@@ -1,7 +1,7 @@
 ---
 title: "Verity"
 tagline: "Compares 3-D scans of bullets, cartridge cases and toolmarks, and reports the strength of the evidence as a likelihood ratio."
-summary: "An open engine for forensic surface comparison: a Rust reader for X3P scans with Python and R bindings, calibrated likelihood ratios, and a live comparison platform at verity.codes."
+summary: "An open-source engine for comparing forensic scans. It reads X3P files from Rust, Python and R, and reports calibrated likelihood ratios. You can try it at verity.codes."
 role: "Creator"
 period: "2026 to present"
 stack: ["Rust", "Python", "FastAPI", "R", "Next.js", "PyO3", "extendr"]
@@ -22,42 +22,46 @@ links:
     href: "/blog/verity"
 ---
 
-Verity is an open engine for comparing 3-D surface-topography scans — bullet lands,
-cartridge-case breech-face impressions, and striated and impressed toolmarks — directly from
-[X3P](https://www.iso.org/standard/62395.html) (ISO 25178-72) files. It never reports a "match."
-It reports a `ComparisonReport`: a calibrated likelihood ratio with its verbal equivalent, a
-characterized cost (Cllr) on a named reference population, an ELUB bound on how strong a claim
-the data can support, and the region-level attribution that drove the score.
+Verity is an open-source engine that compares 3-D scans of bullet lands, breech-face impressions on
+cartridge cases, and striated and impressed toolmarks. It reads them directly from
+[X3P](https://www.iso.org/standard/62395.html) (ISO 25178-72) files.
 
-It is the direct descendant of [my PhD work on bullet matching](/phd), rebuilt as a unified,
-deployable platform instead of a pile of domain-specific R packages.
+It never reports a "match." It reports a `ComparisonReport`, which gives a calibrated likelihood ratio with
+its verbal equivalent and a measured cost (Cllr) on a named reference population. The report also gives an
+ELUB bound on how strong a claim the data can support, and shows which regions drove the score.
+
+It's the direct descendant of [my PhD work on bullet matching](/phd). That work was spread over several
+domain-specific R packages, and Verity is a single platform that you can deploy.
 
 ## The method
 
-The comparison layer is Congruent Matching Regions (CMR), a generalization of Song's Congruent
-Matching Cells from 2-D cells under translation+rotation to regions of any dimension under any
-transformation group. One algorithm scores striated marks (where it reduces to Chumbley/CMS),
-impressed marks (where it reduces exactly to CMC), and — as research — fractured surfaces. The
-congruent regions double as the attribution map: the explanation is the evidence.
+The comparison method is Congruent Matching Regions (CMR). It generalizes Song's Congruent Matching Cells
+(CMC) from 2-D cells under translation and rotation to regions of any dimension under any transformation
+group. The same algorithm scores striated marks, where it reduces to Chumbley/CMS, and impressed marks,
+where it reduces exactly to CMC. Using it on fractured surfaces is still research. The regions that agree
+also show where the evidence came from.
 
-A transparent, ELUB-bounded calibration turns the score into a reportable likelihood ratio, so
-the report stays interpretable regardless of how the score was computed — the firewall against
-the black box.
+A transparent calibration with an ELUB bound turns the score into a likelihood ratio. You can interpret
+the report no matter how the score was computed.
 
 ## Architecture
 
-A polyglot monorepo: a Rust crate (`verity-x3p`) is the single source of truth for the X3P
-format, with PyO3 and extendr bindings that round-trip files bit-identically across Rust,
-Python, and R. On top sit the Python metrology engine (ISO 16610 preprocessing, registration,
-CMR, the calibrated-LR decision layer), a FastAPI comparison API, a normalized scan catalog
-with content-addressed storage, and the Next.js app at [verity.codes](https://verity.codes) —
-including an open benchmark leaderboard.
+The repo is a monorepo with several languages in it. A Rust crate, `verity-x3p`, does all the reading and
+writing of X3P files, and its PyO3 and extendr bindings round-trip files bit-identically across Rust,
+Python and R. On top of that sit:
 
-## Validation, honestly
+- the Python metrology engine, with ISO 16610 preprocessing, registration, CMR and the calibrated
+  likelihood ratios
+- a FastAPI comparison API
+- a normalized scan catalog with content-addressed storage
+- the Next.js app at [verity.codes](https://verity.codes), which includes an open benchmark leaderboard
 
-Under a barrel-disjoint protocol (no barrel in both train and test), the first-principles
-scorer reaches AUC ≈ 1.00 and test Cllr ≈ 0.11 on Hamby-252, and Cllr ≈ 0.11–0.35 at
-AUC ≈ 0.97–1.00 across the four NBTRD bullet studies. The learned representation, trained on
-210 scans, does not yet beat the cross-correlation baseline — it overfits, and the repo says
-so. Nothing in the project claims to know the error rate of forensic examination, which
-remains unknown.
+## Validation
+
+The scorer was tested with a barrel-disjoint protocol, in which no barrel appears in both training and
+test. The first-principles scorer reaches AUC ≈ 1.00 and a test Cllr ≈ 0.11 on Hamby-252, and
+Cllr ≈ 0.11 to 0.35 at AUC ≈ 0.97 to 1.00 across the four NBTRD bullet studies.
+
+The learned representation, trained on 210 scans, doesn't beat the cross-correlation baseline yet. It
+overfits, and the repo says so. Nothing in the project claims to know the error rate of forensic
+examination, which remains unknown.

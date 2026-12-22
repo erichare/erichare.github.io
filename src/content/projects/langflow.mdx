@@ -1,7 +1,7 @@
 ---
 title: Langflow
 tagline: "An open-source tool for building AI agents by connecting components on a canvas."
-summary: "My work on Langflow at IBM: MCP support, the Langflow SDK, model providers and tool-use policy for agents."
+summary: "My work on Langflow at IBM, including MCP support, the Langflow SDK, model providers and tool-use policy for agents."
 role: "Core maintainer"
 period: "2024 to present"
 stack: ["Python", "FastAPI", "React", "LangChain", "MCP", "Docker", "PostgreSQL"]
@@ -20,71 +20,69 @@ links:
     href: "https://github.com/langflow-ai/langflow/pulls?q=is%3Apr+author%3Aerichare+is%3Amerged"
 ---
 
-Langflow is an open-source framework for building agentic AI applications visually. It compiles
-flows down to real Python — no low-code tax — and plugs into every major model provider. As of
-April 2026 the project has **147,000+ GitHub stars**, 8,700+ forks, and runs in production at
-hundreds of organisations.
+Langflow is an open-source framework for building AI agents visually. Your flows compile down to real
+Python, and it works with every major model provider. As of April 2026 the project has **147,000+ GitHub
+stars** and 8,700+ forks, and it runs in production at hundreds of organizations.
 
-I joined the core team through a path shaped by acquisitions: I was at DataStax from late 2022,
-DataStax acquired Langflow in April 2024, and IBM acquired DataStax in August 2025. I'm now one
-of the most active committers — **324+ commits across 73 active weeks**, and **240+ merged PRs** —
-working on the Developer and Operator Experience team.
+I joined the core team by way of two acquisitions. I had been at DataStax since late 2022 when DataStax
+acquired Langflow in April 2024, and then IBM acquired DataStax in 2025. I'm now one of the most active
+committers, with **324+ commits across 73 active weeks** and **240+ merged PRs**, and I work on the
+Developer and Operator Experience team.
 
-## What I've shipped
+## What I've worked on
 
-A non-exhaustive sampling of PRs I've authored and merged:
+These are some of the PRs I've written and merged.
 
-### The Langflow SDK & Flow DevOps toolkit
-[**PR #12245**](https://github.com/langflow-ai/langflow/pull/12245) introduced the `langflow-sdk`
-and a DevOps API toolkit, making it possible to manage flows, runs, and deployments programmatically
-without clicking through the UI. Followed up with [**#12679**](https://github.com/langflow-ai/langflow/pull/12679)
-wiring the SDK into the release workflow.
+### The Langflow SDK
+[**#12245**](https://github.com/langflow-ai/langflow/pull/12245) introduced the `langflow-sdk` and a
+DevOps API toolkit, so you can manage flows, runs and deployments from code without clicking through the
+UI. [**#12679**](https://github.com/langflow-ai/langflow/pull/12679) then added the SDK to the release
+workflow.
 
-### Model Context Protocol (MCP) integration
-Langflow was an early adopter of Anthropic's Model Context Protocol. I contributed many of the MCP
-plumbing PRs, including:
-- [**#10965**](https://github.com/langflow-ai/langflow/pull/10965) — MCP + OAuth support
-- [**#12662**](https://github.com/langflow-ai/langflow/pull/12662) — OAuth callback URL handling for MCP Composer
-- [**#12715**](https://github.com/langflow-ai/langflow/pull/12715) — fixing auth error on MCP server restart
-- [**#12622**](https://github.com/langflow-ai/langflow/pull/12622) — preserving optional field types through MCP Tools
-- [**#12359**](https://github.com/langflow-ai/langflow/pull/12359) — supporting self-referential MCP JSON schemas
-- [**#12746**](https://github.com/langflow-ai/langflow/pull/12746) — respecting renamed/deleted default folders across logins
+### Model Context Protocol (MCP)
+Langflow was an early adopter of Anthropic's Model Context Protocol. I wrote many of the PRs behind that
+support, including:
 
-### Agent policy & ToolGuard
-[**PR #12592**](https://github.com/langflow-ai/langflow/pull/12592) shipped a **policies component via
-ToolGuard** — so you can declaratively gate what tools an agent is allowed to call under what
-conditions. I also contribute upstream to [ToolGuard itself](https://github.com/AgentToolkit/toolguard).
+- [**#10965**](https://github.com/langflow-ai/langflow/pull/10965): MCP and OAuth support
+- [**#12662**](https://github.com/langflow-ai/langflow/pull/12662): OAuth callback URLs for MCP Composer
+- [**#12715**](https://github.com/langflow-ai/langflow/pull/12715): an auth error when the MCP server restarts
+- [**#12622**](https://github.com/langflow-ai/langflow/pull/12622): optional field types that were lost in MCP Tools
+- [**#12359**](https://github.com/langflow-ai/langflow/pull/12359): MCP JSON schemas that refer to themselves
+- [**#12746**](https://github.com/langflow-ai/langflow/pull/12746): default folders that were renamed or deleted between logins
 
-### ModelInput unification
-[**PR #12025**](https://github.com/langflow-ai/langflow/pull/12025) was a cross-cutting refactor that
-unified the model-input selector across every component — the kind of boring, broadly-felt cleanup
-that pays dividends for years. It followed work on context-ID message history
+### Tool policies for agents
+[**#12592**](https://github.com/langflow-ai/langflow/pull/12592) added a **policies component built on
+ToolGuard**, so you can declare which tools an agent is allowed to call and under what conditions. I also
+contribute to [ToolGuard itself](https://github.com/AgentToolkit/toolguard).
+
+### One model selector
+[**#12025**](https://github.com/langflow-ai/langflow/pull/12025) was a large refactor that gave every
+component the same model selector. It's a boring kind of cleanup, but almost everyone feels it and it
+helps for years. It followed my work on context IDs for message history
 ([**#10319**](https://github.com/langflow-ai/langflow/pull/10319),
 [**#10183**](https://github.com/langflow-ai/langflow/pull/10183)).
 
-### Model & embedding providers
-- Astra DB Base Class ([**#10000**](https://github.com/langflow-ai/langflow/pull/10000))
+### Model and embedding providers
+
+- Astra DB base class ([**#10000**](https://github.com/langflow-ai/langflow/pull/10000))
 - Ollama embeddings ([**#10356**](https://github.com/langflow-ai/langflow/pull/10356))
-- watsonx embeddings + Batch Run
-- Misc Gemini / Nvidia polish
+- watsonx embeddings and Batch Run
+- Small fixes for Gemini and Nvidia
 
-## What Langflow taught me
+## What I've learned from it
 
-Working on a project this visible, with this many users, has forced habits I didn't have in
-smaller codebases:
+Working on a project this visible, with this many users, has forced habits I didn't have in smaller
+codebases.
 
-1. **Big refactors only land if you split them into a boring PR and an interesting PR.** The
-   interesting one wouldn't have gone in without the boring one first. The ModelInput unification
-   is a good example.
+1. **Split a big refactor into a boring PR and an interesting PR.** The interesting one won't go in
+   until the boring one has. The model selector is a good example.
 
-2. **Authentication is a systems problem, not a code problem.** The volume of MCP auth bugs I've
-   fixed (swap, restart, OAuth callback, folder rename) comes from the fact that a reasonable
-   caller exists for every code path — you just don't see them until production traffic hits.
+2. **Authentication bugs usually come from the whole system.** I've fixed a lot of MCP auth bugs, in
+   swapping, restarts, OAuth callbacks and renamed folders. They happen because there is a reasonable
+   caller for every code path, and you don't see them all until production traffic hits.
 
-3. **"Backwards compatible" is usually cheaper than you think.** When a model-provider SDK breaks
-   its API surface every minor release, the cheapest thing you can ship is a thin adapter that your
-   future self will bless you for.
+3. **Staying backwards compatible is usually cheaper than you think.** When a model provider's SDK
+   breaks its API in every minor release, the cheapest thing you can ship is a thin adapter.
 
-4. **The best open-source DX isn't documentation — it's running `pip install` and having the
-   thing work on the first try, on Windows, with Python 3.11.** A lot of my merged PRs are about
-   that.
+4. **The best thing for developers is `pip install` working on the first try, on Windows, with Python
+   3.11.** That matters more than documentation. A lot of my merged PRs are about it.

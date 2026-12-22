@@ -1,7 +1,7 @@
 ---
 title: "Codebase Mentor"
 tagline: "Answers questions about an unfamiliar repository and points to the source files behind each answer."
-summary: "A JEStats tool for source-grounded architecture answers, change plans, and onboarding guides, built around the code your agent actually reads."
+summary: "A JEStats tool that answers architecture questions about a repository, plans changes and drafts onboarding guides, based on the code your agent actually reads."
 role: "Creator and maintainer"
 period: "Active development"
 stack: ["Agent Skills", "Codex", "Claude Code", "IBM Bob"]
@@ -18,13 +18,16 @@ links:
     href: "https://jestats.io"
 ---
 
-Codebase Mentor is an open-source project from [JEStats](https://jestats.io) for understanding unfamiliar repositories and planning changes with inspectable evidence.
+Codebase Mentor is an open-source project from [JEStats](https://jestats.io). It helps you understand an
+unfamiliar repository and plan changes to it, with evidence that you can check.
 
-## What it helps with
+You can use it to:
 
-- Trace architecture and execution paths through current source.
-- Find relevant files, symbols, examples, and tests for a change.
-- Check assumptions and documentation against the code.
-- Draft an onboarding guide your team can review and maintain.
+- trace the architecture and execution paths through the current source
+- find the files, symbols, examples and tests that matter for a change
+- check assumptions and documentation against the code
+- draft an onboarding guide that your team can review and maintain
 
-It works as native Codex and Claude Code plugins, IBM Bob skills, or open-format skills for other agents. The core skills need no separate runtime, database, or API key. Answers cite the source the agent reads and identify gaps in the available evidence.
+It works as a native plugin for Codex and Claude Code, as IBM Bob skills, or as open-format skills for
+other agents. The core skills don't need a separate runtime, a database or an API key. Answers cite the
+source that the agent read, and say so when the evidence has gaps.

@@ -1,7 +1,7 @@
 ---
 title: "SkillRoute"
 tagline: "Indexes agent skills and ranks the ones that fit a task, with the evidence for each match."
-summary: "A JEStats open-source tool that indexes complete skill bundles and returns ranked matches, confidence, and source evidence to coding agents."
+summary: "An open-source JEStats tool that indexes complete skill bundles and gives coding agents ranked matches, with a confidence score and the source evidence for each one."
 role: "Creator and maintainer"
 period: "Active development"
 stack: ["Python", "SQLite", "TypeScript", "MCP", "React Flow"]
@@ -16,13 +16,16 @@ links:
     href: "https://jestats.io"
 ---
 
-SkillRoute is an open-source project from [JEStats](https://jestats.io) that helps coding agents choose from a growing library of skills.
+SkillRoute is an open-source project from [JEStats](https://jestats.io) that helps coding agents choose
+from a growing library of skills.
 
-## What it helps with
+It can:
 
-- Index complete `SKILL.md` bundles, including headings and relationships.
-- Return ranked matches with confidence and source evidence.
-- Ask for clarification when a route is uncertain.
-- Explore the library visually through Skill Atlas.
+- index complete `SKILL.md` bundles, including their headings and relationships
+- return ranked matches with confidence and source evidence
+- ask for clarification when it isn't sure of a route
+- show the library visually in Skill Atlas
 
-The default catalog uses local SQLite. A CLI, MCP server, and community plugins for Codex and Claude Code bring routing into existing workflows. Optional retrieval backends support larger libraries, and route traces make decisions inspectable.
+The default catalog uses local SQLite, and there are optional retrieval backends for larger libraries. You
+can use it from the command line, through an MCP server, or with the community plugins for Codex and
+Claude Code. It keeps a trace of each route, so you can see why it made a decision.

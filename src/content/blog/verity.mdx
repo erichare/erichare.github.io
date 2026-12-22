@@ -1,42 +1,42 @@
 ---
-title: "Verity: weighing the marks, not calling the match"
-description: "Introducing Verity, an open, domain-general engine for forensic surface comparison — transparent, calibrated likelihood ratios from 3-D scans of bullets, cartridge cases, and toolmarks."
+title: "Verity, an engine for comparing forensic marks"
+description: "Verity is an open-source engine that compares 3-D scans of bullets, cartridge cases and toolmarks, and reports the result as a calibrated likelihood ratio."
 pubDate: 2026-06-10
 tags: ["forensics", "statistics", "open-science", "rust"]
 ---
 
-In 2012 I started a PhD with a strange job description: figure out whether a spent bullet can be
-matched to the gun that fired it, statistically, from a 3-D scan of its surface.
+I started a PhD in 2012, and the question I ended up working on was a strange one: can a spent bullet
+be matched to the gun that fired it, statistically, from a 3-D scan of its surface?
 
-I spent five years on that question. I wrote R packages, scanned bullet lands, extracted
-striations, scored comparisons, defended a thesis, and watched the work fold into
-[CSAFE](https://forensicstats.org)'s research portfolio. Then I went off and built developer
-tools and AI platforms for a decade.
+In five years of grad school I wrote R packages, scanned bullet lands, extracted striations, scored
+comparisons and defended a thesis, and I watched the work become part of
+[CSAFE](https://forensicstats.org)'s research portfolio. Then I went off and built developer tools and
+AI platforms for a decade.
 
-The question never let go.
+I never stopped thinking about that question.
 
-Here is the thing that stuck with me: when a firearms examiner testifies, the jury hears the word
-**"match."** And the honest version of that word — the one a statistician would sign — does not
-exist yet. Courts have started noticing. *Abruquah v. Maryland* (2023) pushed back on unqualified
-identification testimony. Federal Rule of Evidence 702 was amended the same year to tighten what
-expert conclusions are supposed to survive. And as Cuellar et al. put it in 2024, no
-pattern-comparison discipline yet has a well-characterized error rate.
+Here is what bothers me about it. When a firearms examiner testifies, the jury hears the word
+**"match,"** and there isn't yet a version of that word that a statistician would sign. Courts have
+started noticing. *Abruquah v. Maryland* (2023) pushed back on unqualified identification testimony.
+Federal Rule of Evidence 702 was amended the same year to tighten the standard for expert conclusions.
+And Cuellar et al. wrote in 2024 that no pattern-comparison discipline yet has a well-characterized
+error rate.
 
-Meanwhile, the tooling landscape is split between subjective examiner judgment, proprietary
-black-box correlation systems, and a pile of open but domain-specific research packages — some of
-which I wrote.
+The tools haven't solved this either. There is the examiner's own judgment, there are proprietary
+systems that don't show how they reach a result, and there are open research packages that each handle
+one kind of mark. I wrote some of those packages.
 
 So I built [Verity](https://verity.codes).
 
-![Verity — forensic marks, weighed as evidence.](/img/blog/verity/home-hero.svg)
+![The heading on Verity's home page, which reads "Forensic marks, weighed as evidence."](/img/blog/verity/home-hero.svg)
 
-## Not a verdict, a weight
+## What it reports
 
-Verity compares 3-D surface-topography scans — bullet lands, cartridge-case breech-face
-impressions, striated and impressed toolmarks — directly from X3P files, the ISO 25178-72
-standard format. What it refuses to do is say "match."
+Verity compares 3-D scans of bullet lands, breech-face impressions on cartridge cases, and striated and
+impressed toolmarks. It reads them directly from X3P files, the ISO 25178-72 standard format. It won't
+say "match."
 
-What you get instead is a `ComparisonReport`:
+What you get is a `ComparisonReport`:
 
 ```jsonc
 {
@@ -49,46 +49,47 @@ What you get instead is a `ComparisonReport`:
 }
 ```
 
-Every piece of that is deliberate. A likelihood ratio instead of a binary call. A verbal
-equivalent so the number is reportable in plain language. A named reference population with its
-measured discrimination and calibration cost, so the claim is characterized rather than asserted.
-An ELUB bound that caps how strong a statement the data can support no matter how enthusiastic
-the score is. And region-level attribution, so you can see *which parts of the surfaces* carried
-the evidence.
+The main result is a likelihood ratio, and it comes with a verbal equivalent so that you can report it
+in plain language. The report names the reference population it used and gives that reference's
+measured discrimination and calibration cost. An ELUB bound caps how strong a statement the data can
+support, no matter how high the score is. You can also see which parts of the surfaces carried the
+evidence.
 
-The design principle underneath: **statistics decide, not a black box.** A representation —
-classical metrology today, learned features eventually — produces a score. A transparent,
-ELUB-bounded calibration turns that score into evidence. Because the decision layer is
-interpretable on its own terms, the report stays auditable regardless of how the score was
-computed. That is the firewall.
+I kept the score separate from the evidence. The score comes from a representation of the surface,
+which is classical metrology today and may be learned features eventually. A transparent calibration
+with an ELUB bound then turns that score into a likelihood ratio. You can interpret that second step on
+its own, so the report can be audited however the score was computed.
 
-## One method, many marks
+## The method
 
-The comparison method is something I am calling Congruent Matching Regions (CMR). It generalizes
-Song's Congruent Matching Cells — the standard cartridge-case method — from 2-D cells under a
-fixed translation+rotation to regions of any dimension under any transformation group.
+I'm calling the comparison method Congruent Matching Regions (CMR). It generalizes Song's Congruent
+Matching Cells (CMC), which is the standard method for cartridge cases. CMC works with 2-D cells under
+a fixed translation and rotation. CMR works with regions of any dimension under any transformation
+group.
 
-Partition a mark into regions. Register each region against the other mark. Count the regions
-that agree on one common geometry. For striated marks with 1-D profile windows, this reduces to
-the Chumbley/CMS-style tests I worked with in graduate school. For impressed marks with 2-D grid
-cells, it reduces exactly to CMC. For fractured surfaces with 3-D mesh patches, it becomes a
-research direction. Same algorithm, three domains — and the congruent regions *are* the
-attribution map, so the explanation falls out of the method instead of being bolted on.
+You partition a mark into regions, register each region against the other mark, and count the regions
+that agree on one common geometry. For striated marks with 1-D profile windows, this reduces to the
+Chumbley and CMS-style tests I worked with in graduate school. For impressed marks with 2-D grid cells,
+it reduces exactly to CMC. For fractured surfaces with 3-D mesh patches, it becomes a research
+direction.
 
-## The plumbing matters too
+The algorithm is the same in all three cases. The regions that agree are also the map of where the
+evidence came from, so the explanation doesn't need a separate step.
 
-A decade of platform work left me with opinions about research code, and Verity is where I am
-acting on all of them.
+## The software
 
-The foundation is `verity-x3p`, a Rust crate that is the single source of truth for reading and
-writing X3P files. Python gets it through PyO3 with NumPy arrays; R gets it through extendr with
-an `x3ptools`-compatible layout. A file written from any binding reads back bit-identically in
-every other. On top of that sit the Python metrology engine — ISO 16610 preprocessing,
-registration, CMR, the calibrated-LR decision layer — a FastAPI comparison API, a normalized
-scan catalog with content-addressed storage, and a Next.js app.
+A decade of platform work left me with opinions about research code, and I'm acting on them in Verity.
 
-Everything is deterministic, version-pinned, and content-hashed, because a forensic result you
-cannot reproduce is not a result. And the whole comparison is one HTTP call:
+The foundation is `verity-x3p`, a Rust crate that does all the reading and writing of X3P files. Python
+gets it through PyO3 with NumPy arrays, and R gets it through extendr with an `x3ptools`-compatible
+layout. A file written from any binding reads back bit-identically in every other.
+
+On top of that sits the Python metrology engine, which handles ISO 16610 preprocessing, registration,
+CMR and the calibrated likelihood ratios. There is also a FastAPI comparison API, a normalized scan
+catalog with content-addressed storage, and a Next.js app.
+
+Everything is deterministic, version-pinned and content-hashed, because a forensic result you can't
+reproduce isn't a result. The whole comparison is one HTTP call:
 
 ```bash
 curl -s -X POST https://api.verity.codes/compare \
@@ -97,38 +98,37 @@ curl -s -X POST https://api.verity.codes/compare \
   -F mark_b=@bulletB_land1.x3p -F mark_b=@bulletB_land2.x3p
 ```
 
-## The honest part
+## Validation
 
-Validation is where forensic tools usually get vague, so this is the section I care most about.
+Validation is where forensic tools usually get vague, so this is the section I care about most.
 
-The headline result: under a barrel-disjoint protocol — no barrel appears in both training and
-test, reported per study, never pooled across makes — the first-principles scorer reaches
-AUC ≈ 1.00 with a test Cllr ≈ 0.11 on Hamby-252, and Cllr ≈ 0.11–0.35 at AUC ≈ 0.97–1.00 across
-the four NBTRD bullet studies. That is an informative, calibrated weight of evidence from
-metrology alone, with the calibration loss measured on the split that actually stresses it.
+I used a barrel-disjoint protocol, which means that no barrel appears in both training and test.
+Results are reported per study and never pooled across makes. The first-principles scorer reaches
+AUC ≈ 1.00 with a test Cllr ≈ 0.11 on Hamby-252, and Cllr ≈ 0.11 to 0.35 at AUC ≈ 0.97 to 1.00 across
+the four NBTRD bullet studies. That is an informative, calibrated weight of evidence from metrology
+alone, with the calibration loss measured on the split that actually stresses it.
 
-The less flattering result, stated just as plainly: the learned representation does not beat the
-cross-correlation baseline yet. Trained barrel-disjoint on 210 Hamby scans, its held-out AUC
-collapses to about 0.67 — it overfits. Synthetic tests confirm the pipeline learns when there is
-enough signal, so this is a data limit rather than a defect, and the fix is more scans, not more
-spin. But the number is in the README, because a project about honest evidence does not get to
-bury its own.
+The learned representation doesn't beat the cross-correlation baseline yet. Trained barrel-disjoint on
+210 Hamby scans, its held-out AUC collapses to about 0.67, because it overfits. Synthetic tests confirm
+that the pipeline learns when there is enough signal, so this is a limit of the data rather than a
+defect, and the fix is more scans. The number is in the README, because a project about honest evidence
+shouldn't bury its own.
 
-And the scope note appears everywhere for a reason: none of this is a claim about the error rate
-of forensic *examination*. That remains unknown. Verity characterizes the error rate of one named
-method on named data — which is exactly the thing the field has been missing.
+None of this is a claim about the error rate of forensic *examination*, which remains unknown. Verity
+characterizes the error rate of one named method on named data. I think that is what the field has been
+missing.
 
-## A very old question, upgraded
+## What comes next
 
-My dissertation work was one discipline, one language, one pipeline. Verity's bet is bigger: one
-general, calibrated, explainable method, proven first where ground truth is strongest — firearms,
-where test fires give you real same-source labels — and then transferred to toolmarks, footwear,
-and fractured surfaces, where it is weakest.
+My dissertation covered one discipline, in one language, with one pipeline. With Verity I'm betting
+that one general method can be calibrated and explained across many kinds of marks. I'm proving it first
+on firearms, where the ground truth is strongest because test fires give you real same-source labels.
+Then I want to take it to toolmarks, footwear and fractured surfaces, where the ground truth is weakest.
 
-Grad-school me would have killed for this platform. Present me gets to build it with a Rust core,
-a real API, and ten more years of statistical caution.
+I would have killed for this platform in grad school. Now I get to build it, with a Rust core and ten
+more years of statistical caution.
 
-The app is live at [verity.codes](https://verity.codes), the API reference at
-[api.verity.codes/scalar](https://api.verity.codes/scalar), and the code — MIT/Apache-2.0 — at
-[github.com/erichare/verity](https://github.com/erichare/verity). If you have X3P scans, bring
-them. If you have opinions about likelihood ratios in the courtroom, I want to hear those too.
+The app is live at [verity.codes](https://verity.codes), the API reference is at
+[api.verity.codes/scalar](https://api.verity.codes/scalar), and the code (MIT/Apache-2.0) is at
+[github.com/erichare/verity](https://github.com/erichare/verity). If you have X3P scans, bring them. I'd
+also like to hear from anyone with opinions about likelihood ratios in the courtroom.
