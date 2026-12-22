@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
-const lastUpdated = new Date('2026-10-02T00:00:00Z');
+const lastUpdated = new Date('2026-12-22T00:00:00Z');
 ---
 
 <BaseLayout title="Now" description="What Eric Hare is working on right now, updated periodically.">
@@ -12,85 +12,42 @@ const lastUpdated = new Date('2026-10-02T00:00:00Z');
   </p>
 
     <div class="prose-styled">
+      <h2>AI training</h2>
+      <ul>
+        <li>
+          <strong>Contract work.</strong> I write and review coding tasks that AI companies use to train
+          and test their models.
+        </li>
+        <li>
+          <strong>My own models.</strong> I set up a Mac Studio this fall to run models locally. Next I
+          want to fine-tune some of them for coding work.
+        </li>
+      </ul>
+
+      <h2>IBM</h2>
+      <ul>
+        <li>
+          <strong>Langflow.</strong> I’m a <a href="/projects/langflow">core maintainer</a>. Lately I’ve
+          mostly been fixing bugs for the 1.14 and 1.15 releases, with a lot of that time going to
+          security and MCP.
+        </li>
+        <li>
+          <strong>Astra DB.</strong> I work on the <a href="/projects/astra-data-api">Data API</a> and
+          astrapy, its Python client.
+        </li>
+      </ul>
+
       <h2>JEStats</h2>
-      <ul>
-        <li>
-          <strong>Consulting and creative work.</strong> I run
-          <a href="https://jestats.io/">JEStats (J&amp;E Consulting)</a> with my partner in Lake
-          Stevens, and we’re working on growing it. We help with data analysis, website design and
-          management, print and social graphics, and AI integrations. Projects start with a written
-          scope.
-        </li>
-        <li>
-          <strong>Astra DB Plugin.</strong> A community integration that lets coding agents look at live
-          schemas, search data and work with Astra DB through guarded tools.
-          <a href="/projects/astra-db-plugin">Project notes</a>.
-        </li>
-        <li>
-          <strong>SkillRoute.</strong> A local-first tool that helps agents find the right skill. It
-          returns ranked matches with confidence scores and source evidence.
-          <a href="/projects/skillroute">Project notes</a>.
-        </li>
-        <li>
-          <strong>Codebase Mentor.</strong> Helps developers understand unfamiliar repositories. It
-          answers architecture questions, plans changes and drafts onboarding guides from the source
-          code.
-          <a href="/projects/codebase-mentor">Project notes</a>.
-        </li>
-      </ul>
+      <p>
+        My partner and I run <a href="https://jestats.io/">JEStats</a> from Lake Stevens. We take on data
+        analysis, websites, graphics and AI integrations. We also publish a few
+        <a href="/projects">tools for coding agents</a>.
+      </p>
 
-      <h2>Work</h2>
-      <ul>
-        <li>
-          <strong>Langflow, IBM.</strong> I’m a core maintainer. Right now I’m focused on MCP reliability
-          and security, the Langflow SDK and release workflow, consistency across model providers, and
-          the experience of running Langflow in production.
-        </li>
-        <li>
-          <strong>AI Workbench.</strong> I’m building the
-          <a href="/projects/ai-workbench">self-hosted Astra workbench</a> for applications that
-          retrieve from their own data. It covers knowledge bases, ingest, retrieval experiments, agents,
-          MCP and runtime operations.
-        </li>
-        <li>
-          <strong>Developer and Operator Experience team.</strong> We’re making Langflow easier to run in
-          production and easier to hack on in development. Those two usually want different things.
-        </li>
-      </ul>
-
-      <h2>Side projects</h2>
-      <ul>
-        <li>
-          <strong>Verity.</strong> My main project outside of work. It’s an open-source engine that
-          compares 3-D scans of bullets, cartridge cases and toolmarks and reports calibrated likelihood
-          ratios. See the <a href="/projects/verity">project notes</a>,
-          <a href="https://verity.codes">verity.codes</a> or the
-          <a href="https://github.com/erichare/verity">source</a>.
-        </li>
-        <li>Making this site a more visual record of the work, with the evidence up front.</li>
-        <li>
-          Occasional pushes to <a href="https://github.com/erichare/bulletxtrctr">bulletxtrctr</a> and
-          the CSAFE bullet-matching pipeline.
-        </li>
-        <li>
-          <a href="https://github.com/OmniacsDAO">OmniacsDAO</a>: Numerai tooling,
-          <code>experiment-builder</code> and <code>letter-loops</code>.
-        </li>
-      </ul>
-
-      <h2>Reading and learning</h2>
-      <ul>
-        <li>Papers on evaluating how agents use tools, and on MCP security boundaries.</li>
-        <li>Rust. I used to be learning it for no good reason, but now Verity’s X3P codec is written in it.</li>
-      </ul>
-
-      <h2>Not doing</h2>
-      <ul>
-        <li>Conference travel. I’m remote-first for 2026.</li>
-        <li>
-          Projects without a written scope. Having one helps me give the studio work and my day job at
-          IBM the attention they need.
-        </li>
-      </ul>
+      <h2>Outside of work</h2>
+      <p>
+        My main project is <a href="/projects/verity">Verity</a>. It compares 3-D scans of bullets,
+        cartridge cases and toolmarks, and reports how strong the evidence is as a likelihood ratio.
+      </p>
     </div>
 </BaseLayout>
