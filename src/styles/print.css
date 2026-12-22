@@ -43,6 +43,7 @@
   }
 
   main {
+    display: block !important;
     padding: 0 !important;
     min-height: 0 !important;
   }
@@ -187,7 +188,7 @@
     break-inside: avoid;
   }
 
-  /* CV-specific: put print-mode tweaks after the <PageHeader> */
+  /* CV-specific: hide the on-screen heading and buttons */
   [data-cv-page] .page-header-on-screen {
     display: none !important;
   }

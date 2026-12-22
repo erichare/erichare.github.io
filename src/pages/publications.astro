@@ -1,99 +1,35 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Section from '../components/Section.astro';
-import { Icon } from 'astro-icon/components';
-import { getCollection } from 'astro:content';
+import { citeAuthors } from '../lib/cite';
+import { SITE } from '../lib/site';
 
 const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
-
-const byYear = pubs.reduce<Record<number, typeof pubs>>((acc, p) => {
-  (acc[p.data.year] ||= []).push(p);
-  return acc;
-}, {});
-
-const years = Object.keys(byYear)
-  .map(Number)
-  .sort((a, b) => b - a);
-
-const formatAuthors = (authors: readonly string[]) =>
-  authors
-    .map((a) => (a === 'Eric Hare' ? `<strong>${a}</strong>` : a))
-    .join(', ');
+const years = [...new Set(pubs.map((pub) => pub.data.year))];
 ---
 
-<BaseLayout
-  title="Publications"
-  description="Papers, proceedings, preprints and a PhD thesis by Eric Hare."
->
+<BaseLayout title="Publications" description="Papers, preprints and a PhD thesis by Eric Hare.">
   <PageHeader
-    eyebrow="Research archive"
-    title="Papers, proceedings, and the primary sources."
-    lede="Statistics in practice: forensic surface comparison, visual inference, statistical education, and a few applied collaborations along the way."
+    title="Publications"
+    lede="Papers on forensic statistics, statistical software and teaching, along with a few applied collaborations."
   />
+  <p class="side">
+    For the story behind the bullet papers, see <a href="/phd">my PhD research</a>. The full list is
+    also on <a href={SITE.social.scholar}>Google Scholar</a>.
+  </p>
 
-  <Section>
-    <div class="research-context">
-      <p>
-        Looking for the narrative rather than the bibliography? Start with the
-        <a href="/phd" class="link">PhD research overview</a> or the current
-        <a href="/projects/verity" class="link">Verity case study</a>.
-      </p>
-    </div>
-    <div class="space-y-14">
-      {years.map((year) => (
-        <div>
-          <div class="flex items-baseline gap-4 mb-5">
-            <h2 class="font-mono text-sm" style="color: var(--color-accent);">{year}</h2>
-            <div class="flex-1 h-px" style="background: var(--color-border-muted);"></div>
-          </div>
-          <ul class="space-y-7">
-            {byYear[year].map((p) => (
-              <li class="grid sm:grid-cols-[120px_1fr] gap-2 sm:gap-6">
-                <span class="chip w-fit h-fit uppercase">{p.data.kind}</span>
-                <div>
-                  <h3 class="text-base md:text-lg font-medium leading-snug">
-                    {p.data.url ? (
-                      <a href={p.data.url} class="link">{p.data.title}</a>
-                    ) : (
-                      p.data.title
-                    )}
-                  </h3>
-                  <p class="mt-1 text-sm" style="color: var(--color-fg-muted);" set:html={formatAuthors(p.data.authors)} />
-                  <p class="mt-1 text-sm italic" style="color: var(--color-fg-muted);">{p.data.venue}</p>
-                  {p.data.award && (
-                    <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-mono" style="color: var(--color-warn);">
-                      <Icon name="ph:medal" width="14" />
-                      {p.data.award}
-                    </p>
-                  )}
-                  {p.data.abstract && (
-                    <p class="mt-2 text-sm" style="color: var(--color-fg-subtle);">{p.data.abstract}</p>
-                  )}
-                  {p.data.doi && (
-                    <p class="mt-1 text-xs font-mono" style="color: var(--color-fg-subtle);">
-                      doi:&nbsp;<a href={`https://doi.org/${p.data.doi}`} class="link">{p.data.doi}</a>
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </Section>
+  {years.map((year) => (
+    <>
+      <h2>{year}</h2>
+      <ul class="refs">
+        {pubs.filter((pub) => pub.data.year === year).map(({ data }) => (
+          <li>
+            {citeAuthors(data.authors)}. {data.url ? <a href={data.url}>{data.title}</a> : data.title}. <i>{data.venue}</i>.
+            {data.award && `${data.award}.`}
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
 </BaseLayout>
-
-<style>
-  .research-context {
-    max-width: 48rem;
-    margin-bottom: 3rem;
-    padding: 1.25rem 1.5rem;
-    border-left: 3px solid var(--color-signal);
-    background: var(--color-accent-soft);
-    color: var(--color-fg-muted);
-    font-size: 0.86rem;
-    line-height: 1.65;
-  }
-</style>

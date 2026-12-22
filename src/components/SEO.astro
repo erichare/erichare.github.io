@@ -19,7 +19,7 @@ const {
   publishedTime,
 } = Astro.props;
 
-const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title;
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
 const imageUrl = new URL(image, SITE.url).toString();
 
@@ -82,6 +82,6 @@ const structuredData = {
 <meta name="twitter:creator" content="@erichare" />
 
 <meta name="author" content={SITE.author} />
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />

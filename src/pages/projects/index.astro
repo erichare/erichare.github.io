@@ -1,248 +1,50 @@
 ---
 import { getCollection } from 'astro:content';
-import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import Section from '../../components/Section.astro';
-import StudioSoftware from '../../components/StudioSoftware.astro';
 
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const studioIds = new Set(['astra-db-plugin', 'skillroute', 'codebase-mentor']);
-const flagshipIds = new Set(['langflow', 'verity', 'aeroza']);
-const contributionIds = new Set(['astra-data-api', 'ai-workbench']);
-const flagship = all.filter((project) => flagshipIds.has(project.id));
-const contributions = all.filter((project) => contributionIds.has(project.id));
-const archive = all.filter((project) => !studioIds.has(project.id) && !flagshipIds.has(project.id) && !contributionIds.has(project.id));
+const byId = new Map((await getCollection('projects')).map((project) => [project.id, project]));
 
-const responsiveProjectImages = new Map([
-  ['langflow', '/img/home/langflow-flow-700.webp 700w, /img/home/langflow-flow-800.webp 800w, /img/home/langflow-flow.webp 1600w'],
-  ['verity', '/img/home/verity-surface-700.webp 700w, /img/home/verity-surface-800.webp 800w, /img/home/verity-surface.webp 1600w'],
-  ['aeroza', '/img/home/aeroza-radar-700.webp 700w, /img/home/aeroza-radar-800.webp 800w, /img/home/aeroza-radar.webp 1600w'],
-  ['ai-workbench', '/img/home/ai-workbench-640.webp 640w, /img/home/ai-workbench-700.webp 700w, /img/home/ai-workbench.webp 1200w'],
-]);
-
-const projectImageSizes = '(max-width: 720px) calc(100vw - 2rem), 38rem';
+const groups = [
+  { title: 'Open source', ids: ['langflow', 'verity', 'aeroza', 'astra-data-api', 'ai-workbench'] },
+  { title: 'JEStats tools', ids: ['astra-db-plugin', 'skillroute', 'codebase-mentor'] },
+  { title: 'Earlier work', ids: ['daisi', 'omniacsdao'] },
+].map(({ title, ids }) => ({
+  title,
+  projects: ids.flatMap((id) => {
+    const project = byId.get(id);
+    return project ? [project] : [];
+  }),
+}));
 ---
 
-<BaseLayout title="Work" description="JEStats developer tools, open-source platforms, and research software by Eric Hare.">
+<BaseLayout
+  title="Projects"
+  description="Open-source software Eric Hare maintains or created, including Langflow, Verity and Aeroza, and developer tools from JEStats."
+>
   <PageHeader
-    eyebrow="Work"
-    title="Software from JEStats. Systems built to last."
-    lede="Developer tools from my consulting practice, alongside open-source platforms, product engineering, and statistical research."
+    title="Projects"
+    lede="Open-source software I maintain or started, and the developer tools we publish through JEStats."
   />
 
-  <Section id="jestats-software" eyebrow="JEStats software" title="Tools for better work with AI." subtitle="Open-source tools we develop at JEStats to help coding agents work with real data, choose useful skills, and understand unfamiliar code.">
-    <StudioSoftware />
-    <p class="plugin-link"><a href="/ai-plugins">Explore all six AI plugins and their Claude / Codex integrations →</a></p>
-    <a href="https://jestats.io" class="studio-link">Explore JEStats <Icon name="ph:arrow-up-right" width="17" /></a>
-  </Section>
-
-  <Section eyebrow="Flagship work" title="Three threads, one point of view." subtitle="Make complex systems inspectable. Measure what matters. Leave the implementation open enough to challenge.">
-    <div class="project-list">
-      {flagship.map((project) => (
-        <ProjectCard
-          href={`/projects/${project.id}`}
-          title={project.data.title}
-          tagline={project.data.tagline}
-          role={project.data.role}
-          period={project.data.period}
-          stack={project.data.stack}
-          featured
-          image={project.data.hero}
-          imageSrcSet={responsiveProjectImages.get(project.id)}
-          imageSizes={projectImageSizes}
-          imageAlt={project.data.heroAlt}
-        />
-      ))}
-    </div>
-  </Section>
-
-  <Section eyebrow="Research" title="From bullet matching to calibrated evidence.">
-    <a href="/phd" class="research-callout">
-      <div>
-        <p class="eyebrow">Iowa State · CSAFE · Verity</p>
-        <h3>Statistical methods for forensic surface comparison.</h3>
-        <p>My PhD work established an open, reproducible pipeline for analyzing 3D bullet scans. A decade later, that research continues through Verity.</p>
-        <span>Explore the research <Icon name="ph:arrow-right" width="16" /></span>
-      </div>
-      <img
-        src="/img/home/verity-surface-700.webp"
-        srcset="/img/home/verity-surface-700.webp 700w, /img/home/verity-surface-800.webp 800w, /img/home/verity-surface.webp 1600w"
-        sizes="(max-width: 780px) calc(100vw - 2rem), 44rem"
-        alt="Three-dimensional bullet surfaces and crosscut signatures."
-        loading="lazy"
-      />
-    </a>
-  </Section>
-
-  <Section eyebrow="Selected contributions" title="Platforms I help make real.">
-    <div class="project-list project-list--compact">
-      {contributions.map((project) => (
-        <ProjectCard
-          href={`/projects/${project.id}`}
-          title={project.data.title}
-          tagline={project.data.tagline}
-          role={project.data.role}
-          period={project.data.period}
-          stack={project.data.stack}
-          image={project.data.hero}
-          imageSrcSet={responsiveProjectImages.get(project.id)}
-          imageSizes={projectImageSizes}
-          imageAlt={project.data.heroAlt}
-        />
-      ))}
-    </div>
-  </Section>
-
-  <Section eyebrow="Earlier work" title="A short archive.">
-    <div class="archive-list">
-      {archive.map((project) => (
-        <a href={`/projects/${project.id}`}>
-          <div>
-            <h3>{project.data.title}</h3>
-            <p>{project.data.role} · {project.data.period}</p>
+  {groups.map(({ title, projects }) => (
+    <>
+      <h2>{title}</h2>
+      {projects.map(({ id, data }) => (
+        <>
+          <div class="entry">
+            <h3><a href={`/projects/${id}`}>{data.title}</a></h3>
+            <p>{data.tagline}</p>
           </div>
-          <p>{project.data.tagline}</p>
-          <Icon name="ph:arrow-up-right" width="17" />
-        </a>
+          <p class="side">{data.role}<br />{data.period}</p>
+        </>
       ))}
-    </div>
-  </Section>
+    </>
+  ))}
+
+  <h2>Also see</h2>
+  <p>
+    <a href="/ai-plugins">Six plugins for Claude Code and Codex</a>, with install commands.<br />
+    <a href="/phd">My PhD research</a> on comparing fired bullets, which led to Verity.
+  </p>
 </BaseLayout>
-
-<style>
-  .plugin-link { margin-top: 1.5rem; color: var(--color-accent); }
-  .project-list {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .studio-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: 1.5rem;
-    color: var(--color-accent);
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .studio-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  .project-list--compact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .project-list--compact :global(.project-card.has-image) {
-    grid-template-columns: 1fr;
-  }
-
-  .project-list--compact :global(.project-card__media) {
-    min-height: 12rem;
-  }
-
-  .research-callout {
-    display: grid;
-    grid-template-columns: minmax(17rem, 0.72fr) minmax(0, 1.28fr);
-    overflow: hidden;
-    border: 1px solid var(--color-border-muted);
-    border-radius: var(--radius-xl);
-    background: var(--color-surface);
-  }
-
-  .research-callout > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 2rem;
-  }
-
-  .research-callout h3 {
-    margin-top: 0.8rem;
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    line-height: 1.15;
-  }
-
-  .research-callout p:not(.eyebrow) {
-    margin-top: 1rem;
-    color: var(--color-fg-muted);
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-
-  .research-callout span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: auto;
-    padding-top: 1.5rem;
-    color: var(--color-accent);
-    font-size: 0.95rem;
-    font-weight: 550;
-  }
-
-  .research-callout img {
-    width: 100%;
-    height: 100%;
-    min-height: 22rem;
-    object-fit: cover;
-  }
-
-  .archive-list {
-    border-top: 1px solid var(--color-border-muted);
-  }
-
-  .archive-list a {
-    display: grid;
-    grid-template-columns: minmax(13rem, 0.4fr) minmax(0, 1fr) auto;
-    gap: 2rem;
-    align-items: center;
-    padding-block: 1.4rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .archive-list a:hover {
-    color: var(--color-accent);
-  }
-
-  .archive-list h3 {
-    font-size: 1.35rem;
-  }
-
-  .archive-list div p,
-  .archive-list > a > p {
-    margin-top: 0.25rem;
-    color: var(--color-fg-muted);
-    font-size: 0.9rem;
-    line-height: 1.55;
-  }
-
-  @media (max-width: 780px) {
-    .project-list--compact {
-      grid-template-columns: 1fr;
-    }
-
-    .research-callout {
-      grid-template-columns: 1fr;
-    }
-
-    .research-callout img {
-      min-height: 15rem;
-    }
-
-    .archive-list a {
-      grid-template-columns: 1fr auto;
-      gap: 0.75rem;
-    }
-
-    .archive-list > a > p {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
-  }
-</style>

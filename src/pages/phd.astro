@@ -1,435 +1,127 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { citeAuthors } from '../lib/cite';
+import { SITE } from '../lib/site';
 
-const phdPubSlugs = new Set([
-  'thesis',
-  'bullet-matching-aoas',
-  'degraded-lands',
-]);
-
-const allPubs = await getCollection('publications');
-const phdPubs = allPubs
-  .filter((p) => phdPubSlugs.has(p.id))
-  .sort((a, b) => b.data.year - a.data.year);
-
-const formatAuthors = (authors: readonly string[]) =>
-  authors
-    .map((a) => (a === 'Eric Hare' ? `<strong>${a}</strong>` : a))
-    .join(', ');
-
-const stats = [
-  { k: '5', v: 'Years', d: '2012 — 2017 at Iowa State.' },
-  { k: '2', v: 'R packages', d: 'bulletr and bulletxtrctr.' },
-  { k: '1', v: 'ASA award', d: 'Imaging Section Student Paper, 2016.' },
-  { k: '3D', v: 'Microns of striation', d: 'Scans resolve sub-micron barrel tool marks.' },
-];
-
-const pipeline = [
-  {
-    n: '01',
-    icon: 'ph:scan',
-    title: 'Scan',
-    detail: 'High-resolution 3D surface scans of spent bullets — sub-micron vertical resolution across the land-engraved area.',
-  },
-  {
-    n: '02',
-    icon: 'ph:wave-sine',
-    title: 'Extract',
-    detail: 'Isolate land-engraved areas, detrend the bullet curvature, and pull out the 1D striation signature for each land.',
-  },
-  {
-    n: '03',
-    icon: 'ph:arrows-left-right',
-    title: 'Align',
-    detail: 'Pairwise cross-correlation aligns striation signatures between lands, robust to shifts and degradation.',
-  },
-  {
-    n: '04',
-    icon: 'ph:function',
-    title: 'Score',
-    detail: 'A model over features of the aligned signatures measures similarity and supports calibrated statements about evidentiary strength.',
-  },
-];
-
-const contributions = [
-  {
-    icon: 'ph:package',
-    title: 'bulletr',
-    body: 'Reference R package for reading 3D bullet scans, extracting striations, and scoring matches — the first open, reproducible implementation of the pipeline.',
-    href: 'https://github.com/erichare/bulletr',
-  },
-  {
-    icon: 'ph:archive-box',
-    title: 'bulletxtrctr',
-    body: 'Feature-extraction toolkit separated from the core package for maintainability and reuse across CSAFE tooling.',
-    href: 'https://github.com/erichare/bulletxtrctr',
-  },
-  {
-    icon: 'ph:book-open-text',
-    title: 'Methodology',
-    body: 'Published in the Annals of Applied Statistics and Law, Probability & Risk, with source code released alongside the papers.',
-    href: 'https://doi.org/10.1214/17-AOAS1080',
-  },
-  {
-    icon: 'ph:browser',
-    title: 'Web prototype',
-    body: 'A Shiny app that lets examiners upload scans and step through the matching pipeline interactively.',
-    href: 'https://labs.omnianalytics.org/bullet-analyzer/',
-  },
-];
+const paperIds = new Set(['thesis', 'bullet-matching-aoas', 'degraded-lands']);
+const papers = (await getCollection('publications')).filter((pub) => paperIds.has(pub.id));
 
 const timeline = [
-  { y: '2012', t: 'Started the PhD at Iowa State, joining Heike Hofmann and Alicia Carriquiry.' },
-  { y: '2014', t: 'First working prototype of the striation-extraction pipeline in R.' },
-  { y: '2015', t: 'CSAFE launched; the bullet-matching work became part of its founding research portfolio.' },
-  { y: '2016', t: 'ASA Imaging Section Student Paper Award for the automated matching methodology.' },
-  { y: '2017', t: 'Thesis defended; primary paper published in the Annals of Applied Statistics.' },
-  { y: 'Today', t: 'Still an occasional collaborator on CSAFE\u2019s BulletAnalyzr pipeline \u2014 and the work continues as Verity, an open forensic-comparison engine built on calibrated likelihood ratios.' },
+  { year: '2012', event: 'Started the PhD at Iowa State, working with Heike Hofmann and Alicia Carriquiry.' },
+  { year: '2014', event: 'First working prototype in R that could extract the scratches from a scan.' },
+  { year: '2015', event: 'CSAFE launched, and the bullet work became part of its founding research.' },
+  { year: '2016', event: 'ASA Imaging Section Student Paper Award for the matching method.' },
+  { year: '2017', event: 'Defended the thesis and published the main paper in the Annals of Applied Statistics.' },
+  { year: '2026', event: 'Started Verity, an open engine for forensic surface comparison.' },
 ];
 ---
 
 <BaseLayout
-  title="PhD Research — Statistical Methods for Bullet Matching"
-  description="Eric Hare's doctoral research at Iowa State University on reproducible, statistical methods for matching spent bullets to the gun that fired them, from 3D surface scans."
+  title="PhD research on bullet matching"
+  description="Eric Hare's doctoral research at Iowa State University on statistical methods for matching fired bullets to the gun they came from, using 3-D surface scans."
 >
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b" style="border-color: var(--color-border-muted);">
-    <img src="/img/home/hero-evidence-map.webp" alt="" class="research-hero-art" aria-hidden="true" />
+  <PageHeader title="Matching bullets to the gun that fired them" lede="My PhD research at Iowa State University, 2012 to 2017." />
+  <div class="side">
+    <p><a href="https://dr.lib.iastate.edu/handle/20.500.12876/29498">Read the thesis</a></p>
+    <p><a href="https://doi.org/10.1214/17-AOAS1080">Read the main paper</a></p>
+    <p><a href="https://github.com/erichare/bulletxtrctr">Get the R package</a></p>
+  </div>
 
-    <div class="container-wide relative pt-20 pb-20 md:pt-28 md:pb-28">
-      <nav class="text-xs font-mono mb-8" style="color: var(--color-fg-subtle);">
-        <a href="/" class="link">Home</a> / PhD Research
-      </nav>
+  <p>
+    Examiners have long compared the marks on bullets by eye, under a microscope. My dissertation
+    turned that comparison into a statistical method that runs on 3-D surface scans. The methods and
+    software are now part of the <a href="https://forensicstats.org">CSAFE</a> research program, and
+    they have been cited in the debate over the scientific basis for this kind of evidence.
+  </p>
 
-      <p class="text-xs uppercase tracking-[0.18em] font-mono mb-6 flex items-center gap-2" style="color: var(--color-accent);">
-        <span class="inline-flex w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--color-accent); box-shadow: 0 0 14px var(--color-accent);"></span>
-        Iowa State University · 2012 — 2017 · Statistics &amp; Computer Science
-      </p>
+  <h2>The problem</h2>
+  <p>
+    When a gun is fired, the barrel leaves fine scratches, called striations, on the bullet. In
+    principle they are characteristic of that barrel. Traditionally an examiner looks at two bullets
+    side by side and decides whether they match. The answer is yes or no, the reasoning is verbal,
+    and the error rate has been hard to establish.
+  </p>
+  <div class="side">
+    <blockquote>
+      “The validity of the fundamental assumptions of uniqueness and reproducibility of
+      firearms-related toolmarks has not yet been fully demonstrated.”
+    </blockquote>
+    <p>National Academy of Sciences, <i>Strengthening Forensic Science in the United States</i>, 2009</p>
+  </div>
+  <p>
+    Reports from the National Academy of Sciences in 2009 and from the President’s Council of
+    Advisors on Science and Technology in 2016 both said the field lacked an empirical foundation.
+    You can’t measure a method’s error rate until the method is written down precisely enough to run
+    twice, so I set out to write it down.
+  </p>
 
-      <h1
-        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.02] tracking-tight max-w-5xl"
-        style="font-family: var(--font-serif); font-weight: 500;"
-      >
-        Matching spent bullets to the guns that fired them &mdash;
-        <em class="italic" style="color: var(--color-accent);">statistically, reproducibly, in code.</em>
-      </h1>
+  <h2>The method</h2>
+  <ol class="steps">
+    <li>Scan the surface of each bullet in 3-D, at a vertical resolution finer than a micron.</li>
+    <li>Find the areas between the grooves, called lands, and remove the curve of the bullet. What remains is a signature of the scratches on each land.</li>
+    <li>Slide the signatures from two lands past each other until they line up as well as they can.</li>
+    <li>Score how alike the aligned signatures are, using a model trained on bullets whose source is known.</li>
+  </ol>
+  <figure class="figure">
+    <img
+      src="/img/home/verity-surface-800.webp"
+      srcset="/img/home/verity-surface-700.webp 700w, /img/home/verity-surface-800.webp 800w, /img/home/verity-surface.webp 1600w"
+      sizes="(max-width: 990px) calc(100vw - 2rem), 640px"
+      width="1600"
+      height="820"
+      loading="lazy"
+      alt="Two 3-D bullet surface scans, one above the other, beside two charts of their surface height."
+    />
+    <figcaption>
+      Two lands lined up in <a href="/blog/bullet-lens">Bullet Lens</a>. The charts show surface
+      height along one line across each, before the curve is removed.
+    </figcaption>
+  </figure>
 
-      <p class="mt-7 text-lg md:text-xl max-w-3xl leading-relaxed" style="color: var(--color-fg-muted);">
-        My dissertation translated the comparison of microscopic toolmarks into an open, end-to-end
-        statistical pipeline operating on 3D surface scans. The resulting methods, software, and
-        publications are now part of the
-        <a href="https://forensicstats.org" class="link">CSAFE</a> research program and have been cited in
-        the ongoing debate over the scientific foundation of pattern-matching forensic disciplines.
-      </p>
+  <h2>Software</h2>
+  <p>
+    <a href="https://github.com/erichare/bulletr">bulletr</a> is the R package that reads the scans,
+    extracts the scratches and scores the matches.
+    <a href="https://github.com/erichare/bulletxtrctr">bulletxtrctr</a> holds the feature extraction
+    on its own, so other CSAFE tools can use it. There is also a
+    <a href="https://labs.omnianalytics.org/bullet-analyzer/">web prototype</a> that steps through
+    the method on an uploaded scan.
+  </p>
+  <p>
+    The work continues in <a href="/projects/verity">Verity</a>, which covers cartridge cases and
+    toolmarks as well as bullets and reports its results as likelihood ratios.
+  </p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-3">
-        <a
-          href="https://dr.lib.iastate.edu/handle/20.500.12876/29498"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-medium text-sm transition hover:opacity-90"
-          style="background: var(--color-accent); color: var(--color-bg);"
-        >
-          <Icon name="ph:file-text" width="16" />
-          Read the thesis
-        </a>
-        <a
-          href="https://doi.org/10.1214/17-AOAS1080"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm border transition hover:border-[var(--color-border)]"
-          style="border-color: var(--color-border-muted); color: var(--color-fg);"
-        >
-          <Icon name="ph:arrow-up-right" width="16" />
-          AOAS paper
-        </a>
-        <a
-          href="https://github.com/erichare/bulletxtrctr"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm transition hover:opacity-80"
-          style="color: var(--color-fg-muted);"
-        >
-          <Icon name="simple-icons:github" width="16" />
-          bulletxtrctr
-        </a>
-      </div>
+  <h2>Papers</h2>
+  <ul class="refs">
+    {papers.map(({ data }) => (
+      <li>
+        {citeAuthors(data.authors)}. {data.url ? <a href={data.url}>{data.title}</a> : data.title}. <i>{data.venue}</i>, {data.year}.
+        {data.award && `${data.award}.`}
+      </li>
+    ))}
+  </ul>
+  <p><a href="/publications">All publications</a></p>
 
-      <!-- Stat strip -->
-      <dl class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl">
-        {stats.map((s) => (
-          <div class="border-l-2 pl-4" style="border-color: var(--color-accent);">
-            <dt class="text-3xl md:text-4xl font-semibold tracking-tight" style="font-family: var(--font-serif);">
-              {s.k}
-            </dt>
-            <dd class="mt-1 text-xs font-mono uppercase tracking-wider" style="color: var(--color-accent);">
-              {s.v}
-            </dd>
-            <dd class="mt-1 text-sm" style="color: var(--color-fg-muted);">{s.d}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+  <h2>People</h2>
+  <p>
+    Heike Hofmann and Alicia Carriquiry were my co-advisors. Alicia Carriquiry is the founding
+    director of CSAFE, the Center for Statistics and Applications in Forensic Evidence, which is a
+    NIST Center of Excellence.
+  </p>
 
-  <!-- The problem -->
-  <Section eyebrow="The problem" title="Pattern matching without statistics is just pattern matching.">
-    <div class="grid md:grid-cols-[1.3fr_1fr] gap-10 items-start">
-      <div class="prose-styled">
-        <p>
-          When a bullet is fired, the barrel leaves fine striations on its surface &mdash; tool marks
-          that are, in principle, characteristic of that barrel. Traditional firearms identification
-          asks a human examiner to look through a comparison microscope and decide whether two bullets
-          match. The decision is binary, the rationale is verbal, and the error rate has historically
-          been opaque.
-        </p>
-        <p>
-          The <strong>2009 NAS report</strong> and <strong>2016 PCAST report</strong> both singled out
-          pattern-matching forensic disciplines for lacking empirical foundations. You cannot argue
-          about error rates on a method until the method is written down precisely enough to run twice.
-          My dissertation set out to write it down.
-        </p>
-      </div>
-      <aside class="card p-6">
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider" style="color: var(--color-accent);">
-          <Icon name="ph:quotes" width="14" />
-          NAS, 2009
-        </div>
-        <blockquote class="mt-3 text-[0.98rem] leading-relaxed italic" style="color: var(--color-fg);">
-          &ldquo;The validity of the fundamental assumptions of uniqueness and reproducibility of
-          firearms-related toolmarks has not yet been fully demonstrated.&rdquo;
-        </blockquote>
-        <p class="mt-4 text-sm" style="color: var(--color-fg-muted);">
-          &mdash; <em>Strengthening Forensic Science in the United States: A Path Forward</em>
-        </p>
-      </aside>
-    </div>
-  </Section>
-
-  <!-- Pipeline / approach -->
-  <Section
-    eyebrow="The pipeline"
-    title="Scan. Extract. Align. Score."
-    subtitle="Every step is code you can run, not a judgement call you can't audit."
-  >
-    <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-      {pipeline.map((step) => (
-        <li class="card p-6 relative overflow-hidden group">
-          <div
-            class="absolute -top-8 -right-6 text-7xl font-semibold opacity-[0.08] transition-opacity group-hover:opacity-[0.14]"
-            style="font-family: var(--font-serif); color: var(--color-accent);"
-            aria-hidden="true"
-          >
-            {step.n}
-          </div>
-          <Icon name={step.icon} width="22" style="color: var(--color-accent);" />
-          <h3 class="mt-3 font-semibold" style="font-family: var(--font-serif); font-size: 1.15rem;">
-            {step.title}
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: var(--color-fg-muted);">
-            {step.detail}
-          </p>
-        </li>
-      ))}
-    </ol>
-
-    <figure class="mt-10 research-figure">
-      <img
-        src="/img/home/verity-surface.webp"
-        alt="Two three-dimensional bullet surface scans and their aligned crosscut signatures."
-        width="1600"
-        height="820"
-        loading="lazy"
-      />
-      <figcaption>
-        Two 3D surface scans with crosscut signatures. The important work is not merely seeing a
-        resemblance, but measuring it reproducibly and calibrating what that similarity means.
-      </figcaption>
-    </figure>
-  </Section>
-
-  <!-- Artifacts -->
-  <Section eyebrow="What shipped" title="Software and papers, not just a thesis.">
-    <div class="grid md:grid-cols-2 gap-5">
-      {contributions.map((c) => (
-        <a href={c.href} class="card p-6 group flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-4">
-            <Icon name={c.icon} width="22" style="color: var(--color-accent);" />
-            <Icon
-              name="ph:arrow-up-right"
-              width="16"
-              class="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              style="color: var(--color-fg-subtle);"
-            />
-          </div>
-          <h3 class="font-semibold" style="font-family: var(--font-serif); font-size: 1.2rem;">
-            {c.title}
-          </h3>
-          <p class="text-sm leading-relaxed" style="color: var(--color-fg-muted);">{c.body}</p>
-        </a>
-      ))}
-    </div>
-  </Section>
-
-  <!-- Publications -->
-  <Section eyebrow="Publications" title="The primary sources.">
-    <ul class="space-y-7">
-      {phdPubs.map((p) => (
-        <li class="grid sm:grid-cols-[120px_1fr] gap-2 sm:gap-6">
-          <span class="chip w-fit h-fit uppercase">{p.data.kind} · {p.data.year}</span>
-          <div>
-            <h3 class="text-base md:text-lg font-medium leading-snug">
-              {p.data.url ? (
-                <a href={p.data.url} class="link">{p.data.title}</a>
-              ) : (
-                p.data.title
-              )}
-            </h3>
-            <p class="mt-1 text-sm" style="color: var(--color-fg-muted);" set:html={formatAuthors(p.data.authors)} />
-            <p class="mt-1 text-sm italic" style="color: var(--color-fg-muted);">{p.data.venue}</p>
-            {p.data.award && (
-              <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-mono" style="color: var(--color-warn);">
-                <Icon name="ph:medal" width="14" />
-                {p.data.award}
-              </p>
-            )}
-            {p.data.abstract && (
-              <p class="mt-2 text-sm" style="color: var(--color-fg-subtle);">{p.data.abstract}</p>
-            )}
-            {p.data.doi && (
-              <p class="mt-1 text-xs font-mono" style="color: var(--color-fg-subtle);">
-                doi:&nbsp;<a href={`https://doi.org/${p.data.doi}`} class="link">{p.data.doi}</a>
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-    <div class="mt-8">
-      <a href="/publications" class="inline-flex items-center gap-1.5 text-sm font-mono link">
-        All publications <Icon name="ph:arrow-right" width="14" />
-      </a>
-    </div>
-  </Section>
-
-  <!-- Timeline -->
-  <Section eyebrow="Timeline" title="How it played out.">
-    <ol class="relative border-l pl-8 space-y-8" style="border-color: var(--color-border-muted);">
-      {timeline.map((t) => (
-        <li class="relative">
-          <span
-            class="absolute -left-[41px] top-1.5 w-2.5 h-2.5 rounded-full"
-            style="background: var(--color-accent); box-shadow: 0 0 0 4px var(--color-bg), 0 0 12px color-mix(in oklch, var(--color-accent) 70%, transparent);"
-          ></span>
-          <p class="text-xs font-mono uppercase tracking-wider" style="color: var(--color-accent);">{t.y}</p>
-          <p class="mt-1 text-[0.98rem] leading-relaxed max-w-2xl" style="color: var(--color-fg);">{t.t}</p>
-        </li>
-      ))}
-    </ol>
-  </Section>
-
-  <!-- Advisors & collaborators -->
-  <Section eyebrow="People" title="Advisors and co-authors.">
-    <div class="grid md:grid-cols-3 gap-5">
-      <article class="card p-6">
-        <p class="text-xs font-mono uppercase tracking-wider" style="color: var(--color-accent);">Co-advisor</p>
-        <h3 class="mt-2 font-semibold" style="font-family: var(--font-serif); font-size: 1.1rem;">Heike Hofmann</h3>
-        <p class="mt-2 text-sm" style="color: var(--color-fg-muted);">
-          Professor of Statistics at Iowa State and long-time collaborator on the bullet-matching
-          methodology and the downstream R tooling.
-        </p>
-      </article>
-      <article class="card p-6">
-        <p class="text-xs font-mono uppercase tracking-wider" style="color: var(--color-accent);">Co-advisor</p>
-        <h3 class="mt-2 font-semibold" style="font-family: var(--font-serif); font-size: 1.1rem;">Alicia Carriquiry</h3>
-        <p class="mt-2 text-sm" style="color: var(--color-fg-muted);">
-          Distinguished Professor and founding director of CSAFE &mdash; the Center for Statistics and
-          Applications in Forensic Evidence.
-        </p>
-      </article>
-      <article class="card p-6">
-        <p class="text-xs font-mono uppercase tracking-wider" style="color: var(--color-accent);">Research home</p>
-        <h3 class="mt-2 font-semibold" style="font-family: var(--font-serif); font-size: 1.1rem;">CSAFE</h3>
-        <p class="mt-2 text-sm" style="color: var(--color-fg-muted);">
-          NIST Center of Excellence. The bullet-matching work continues there under the
-          <a href="https://forensicstats.org" class="link">BulletAnalyzr</a> umbrella.
-        </p>
-      </article>
-    </div>
-  </Section>
-
-  <!-- CTA -->
-  <Section>
-    <div class="card p-8 md:p-12 text-center relative overflow-hidden">
-      <div class="relative">
-        <p class="text-xs uppercase tracking-[0.18em] font-mono mb-4" style="color: var(--color-accent);">
-          Still interested?
-        </p>
-        <h2 class="text-2xl md:text-3xl font-semibold" style="font-family: var(--font-serif); font-weight: 500;">
-          Happy to talk forensic statistics.
-        </h2>
-        <p class="mt-3 max-w-xl mx-auto" style="color: var(--color-fg-muted);">
-          If you're working on pattern-matching evidence, reproducible pipelines, or the R tooling
-          around any of it &mdash; I'm building in this space again with
-          <a href="/projects/verity" class="link">Verity</a>, an open engine for calibrated
-          forensic comparison.
-        </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <a
-            href="mailto:ericrhare@gmail.com"
-            class="button button-primary"
-          >
-            <Icon name="ph:envelope-simple" width="16" /> Get in touch
-          </a>
-          <a
-            href="https://forensicstats.org"
-            class="button button-secondary"
-          >
-            <Icon name="ph:arrow-up-right" width="16" /> CSAFE
-          </a>
-        </div>
-      </div>
-    </div>
-  </Section>
+  <h2>Timeline</h2>
+  <div>
+    <table class="data-table">
+      <tbody>
+        {timeline.map(({ year, event }) => <tr><td>{year}</td><td>{event}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If you work on this kind of evidence, I’d be glad to hear from you at
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
 </BaseLayout>
-
-<style>
-  .research-hero-art {
-    position: absolute;
-    inset: 0 -16rem 0 auto;
-    width: min(78vw, 70rem);
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
-    opacity: 0.48;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-  }
-
-  :global(:root[data-theme='dark']) .research-hero-art {
-    filter: invert(1);
-    opacity: 0.12;
-    mix-blend-mode: screen;
-  }
-
-  .research-figure {
-    border-top: 1px solid var(--color-border-muted);
-    padding-top: 1rem;
-  }
-
-  .research-figure img {
-    width: 100%;
-    border: 1px solid var(--color-border-muted);
-  }
-
-  .research-figure figcaption {
-    max-width: 48rem;
-    margin-top: 0.75rem;
-    color: var(--color-fg-muted);
-    font-size: 0.78rem;
-    line-height: 1.6;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-pulse {
-      animation: none;
-    }
-  }
-</style>

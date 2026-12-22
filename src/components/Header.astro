@@ -1,112 +1,25 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { NAV, SITE } from '../lib/site';
-import ThemeToggle from './ThemeToggle.astro';
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrentPage = (href: string) => pathname === href;
 const isActive = (href: string) => {
-  if (href === '/phd') return pathname === '/phd' || pathname === '/publications';
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (href === '/phd' && pathname === '/publications') return true;
+  return pathname.startsWith(`${href}/`);
 };
 ---
 
-<header class="site-header">
-  <div class="container-wide site-header__inner">
-    <a href="/" class="site-mark" aria-label={`${SITE.name}, home`}>
-      <span class="site-mark__dot" aria-hidden="true"></span>
-      <span>{SITE.name}</span>
-    </a>
-
-    <nav class="site-nav" aria-label="Primary">
-      {NAV.map(({ href, label }) => (
-        <a
-          href={href}
-          class:list={['site-nav__link', label === 'JEStats' && 'is-studio', isActive(href) && 'is-active']}
-          aria-current={isCurrentPage(href) ? 'page' : undefined}
-        >
-          {label}
-          {label === 'JEStats' && <Icon name="ph:arrow-up-right" width="13" />}
-        </a>
-      ))}
-    </nav>
-
-    <div class="site-header__actions">
-      <ThemeToggle />
-      <button
-        id="mobile-nav-toggle"
-        class="icon-button mobile-nav-toggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-controls="mobile-nav"
-        aria-expanded="false"
+<header class="page">
+  <nav class="site-nav wide" aria-label="Primary">
+    {/* The homepage already has the name as its title. */}
+    {pathname !== '/' && <a href="/" class="site-nav__name">{SITE.name}</a>}
+    {NAV.map(({ href, label }) => (
+      <a
+        href={href}
+        class:list={[isActive(href) && 'is-active']}
+        aria-current={pathname === href ? 'page' : undefined}
       >
-        <Icon name="ph:list" width="20" class="menu-open-icon" />
-        <Icon name="ph:x" width="20" class="menu-close-icon hidden" />
-      </button>
-    </div>
-  </div>
-
-  <div id="mobile-nav" class="mobile-nav" hidden>
-    <nav class="container-wide mobile-nav__inner" aria-label="Mobile primary">
-      {NAV.map(({ href, label }, index) => (
-        <a
-          href={href}
-          class:list={['mobile-nav__link', isActive(href) && 'is-active']}
-          aria-current={isCurrentPage(href) ? 'page' : undefined}
-        >
-          <span class="mobile-nav__index">0{index + 1}</span>
-          <span>{label}</span>
-        </a>
-      ))}
-    </nav>
-  </div>
+        {label}
+      </a>
+    ))}
+  </nav>
 </header>
-
-<script>
-  const button = document.getElementById('mobile-nav-toggle');
-  const menu = document.getElementById('mobile-nav');
-
-  if (button && menu && button.dataset.bound !== 'true') {
-    button.dataset.bound = 'true';
-
-    const setOpen = (open: boolean, restoreFocus = false) => {
-      button.setAttribute('aria-expanded', String(open));
-      button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      button.querySelector('.menu-open-icon')?.classList.toggle('hidden', open);
-      button.querySelector('.menu-close-icon')?.classList.toggle('hidden', !open);
-      menu.hidden = !open;
-      if ('inert' in menu) menu.inert = !open;
-      document.documentElement.classList.toggle('menu-open', open);
-      if (restoreFocus) button.focus();
-    };
-
-    setOpen(false);
-    const desktopNav = window.matchMedia('(min-width: 901px)');
-    desktopNav.addEventListener('change', (event) => {
-      if (event.matches) setOpen(false);
-    });
-    button.addEventListener('click', () => {
-      setOpen(button.getAttribute('aria-expanded') !== 'true');
-    });
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-        setOpen(false, true);
-      }
-    });
-    document.addEventListener('click', (event) => {
-      const target = event.target;
-      if (
-        target instanceof Node &&
-        button.getAttribute('aria-expanded') === 'true' &&
-        !menu.contains(target) &&
-        !button.contains(target)
-      ) {
-        setOpen(false);
-      }
-    });
-  }
-</script>

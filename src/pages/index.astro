@@ -1,796 +1,173 @@
 ---
-import { getCollection } from 'astro:content';
-import { Icon } from 'astro-icon/components';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StudioSoftware from '../components/StudioSoftware.astro';
+import { career } from '../lib/career';
+import { citeAuthors } from '../lib/cite';
 import { SITE } from '../lib/site';
-
-const projects = await getCollection('projects');
-const projectById = new Map(projects.map((project) => [project.id, project]));
-
-const featured = [
-  {
-    id: 'langflow',
-    index: '01',
-    label: 'Co-lead',
-    responsiveHero: '/img/home/langflow-flow-700.webp',
-    responsiveHeroSrcSet: '/img/home/langflow-flow-700.webp 700w, /img/home/langflow-flow-800.webp 800w, /img/home/langflow-flow.webp 1600w',
-    description: 'I help shape Langflow at IBM, with a focus on agent tooling, MCP, the SDK, and the production details that make open-source software dependable.',
-    caption: 'Langflow’s visual canvas turns an agent system into an inspectable flow.',
-  },
-  {
-    id: 'verity',
-    index: '02',
-    label: 'Creator',
-    responsiveHero: '/img/home/verity-surface-700.webp',
-    responsiveHeroSrcSet: '/img/home/verity-surface-700.webp 700w, /img/home/verity-surface-800.webp 800w, /img/home/verity-surface.webp 1600w',
-    description: 'An open forensic-comparison engine that reports calibrated evidentiary strength instead of hiding uncertainty behind a binary match.',
-    caption: 'Three-dimensional surface evidence and aligned crosscut signatures in Bullet Lens.',
-  },
-  {
-    id: 'aeroza',
-    index: '03',
-    label: 'Creator',
-    responsiveHero: '/img/home/aeroza-radar-700.webp',
-    responsiveHeroSrcSet: '/img/home/aeroza-radar-700.webp 700w, /img/home/aeroza-radar-800.webp 800w, /img/home/aeroza-radar.webp 1600w',
-    description: 'A developer-first weather platform for live radar, geospatial queries, streaming APIs, signed alerts, and public forecast verification.',
-    caption: 'Live radar and severe-weather context exposed through one queryable platform.',
-  },
-].map((item) => ({ ...item, project: projectById.get(item.id)! }));
-
-const supporting = [
-  {
-    id: 'astra-data-api',
-    image: '/img/home/astra-data-api-160.webp',
-    srcSet: '/img/home/astra-data-api-160.webp 160w, /img/home/astra-data-api-320.webp 320w',
-    sizes: '10rem',
-    alt: 'Astra DB Data API mark.',
-    detail: 'The HTTP and JSON data plane behind Langflow, ingestion, and the astrapy client.',
-  },
-  {
-    id: 'ai-workbench',
-    image: '/img/home/ai-workbench-640.webp',
-    srcSet: '/img/home/ai-workbench-640.webp 640w, /img/home/ai-workbench-700.webp 700w, /img/home/ai-workbench.webp 1200w',
-    sizes: '(max-width: 900px) calc(100vw - 2.5rem), 20rem',
-    alt: 'AI Workbench workspace with knowledge bases and agents.',
-    detail: 'A self-hosted workspace for building, inspecting, and operating retrieval-backed AI applications.',
-  },
-].map((item) => ({ ...item, project: projectById.get(item.id)! }));
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 3);
+
+// Numbered in the order the text cites them, then two more from the full list.
+const referenceIds = ['bullet-matching-aoas', 'degraded-lands', 'intro-jcgs', 'discreterv-rj'];
+const references = (await Promise.all(referenceIds.map((id) => getEntry('publications', id)))).flatMap(
+  (entry) => (entry ? [entry] : [])
+);
+
+const figureSizes = '(max-width: 990px) calc(100vw - 2rem), 640px';
 ---
 
 <BaseLayout>
-  <section class="home-hero">
-    <div class="container-wide home-hero__inner">
-      <img
-        src="/img/home/hero-evidence-map-900.webp"
-        alt=""
-        width="900"
-        height="600"
-        class="home-hero__art"
-        aria-hidden="true"
-      />
-      <div class="home-hero__copy">
-        <p class="eyebrow">Eric Hare · JEStats</p>
-        <h1>Useful software.<br /><span>Thoughtful consulting.</span></h1>
-        <p class="home-hero__lede">
-          I’m a software engineer and statistician, and I run JEStats with my partner.
-          We help businesses with data, websites, design, and practical AI, and build
-          open tools for the developers behind them.
-        </p>
-        <div class="home-hero__actions">
-          <a href={SITE.studio.url} class="button button-primary">
-            Visit JEStats <Icon name="ph:arrow-up-right" width="16" />
-          </a>
-          <a href="#studio-software" class="button button-secondary">Explore our software <Icon name="ph:arrow-down" width="16" /></a>
-        </div>
-        <p class="home-hero__note">Based in Lake Stevens, Washington. Working with businesses near and far.</p>
-      </div>
-    </div>
-  </section>
+  <div class="page-head">
+    <h1>{SITE.name}</h1>
+    <p class="affil">
+      Software engineer, IBM. Lake Stevens, Washington.<br />
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+    <p class="summary">
+      <b>Summary.</b> I build open-source software for AI agents at IBM. Outside of work I develop
+      statistical methods for comparing bullets, which was the subject of my PhD, and I run a
+      consulting business with my partner. This page explains the work and links to the code and
+      the papers.
+    </p>
+  </div>
+  <div class="side side--portrait">
+    <img
+      class="portrait"
+      src="/img/personal/personal-image-360.webp"
+      srcset="/img/personal/personal-image-240.webp 240w, /img/personal/personal-image-360.webp 360w"
+      sizes="(max-width: 990px) 120px, 180px"
+      width="360"
+      height="360"
+      alt="Eric Hare"
+    />
+  </div>
 
-  <section id="jestats" class="container-wide home-studio" aria-labelledby="studio-title">
-    <div class="home-studio__copy">
-      <p class="eyebrow">J&amp;E Consulting · JEStats</p>
-      <h2 id="studio-title">Bring us the problem.<br />We’ll help you build the solution.</h2>
-      <p>
-        JEStats is the studio my partner and I run from Lake Stevens.
-        We bring statistics, software engineering, design, and marketing together
-        to make useful things for real businesses.
-      </p>
-      <p>From a clearer picture of your sales to a website you can depend on, you work directly with the people doing the work.</p>
-      <a href={SITE.studio.contact} class="button button-primary">Talk to us about a project <Icon name="ph:arrow-up-right" width="16" /></a>
-    </div>
-    <div class="studio-services">
-      <article>
-        <Icon name="ph:chart-bar" width="24" />
-        <div><h3>Data &amp; analysis</h3><p>Turn spreadsheets, sales reports, and operational data into decisions you can act on.</p></div>
-      </article>
-      <article>
-        <Icon name="ph:browser" width="24" />
-        <div><h3>Websites &amp; care</h3><p>WordPress builds, repairs, and ongoing management for businesses that have other things to do.</p></div>
-      </article>
-      <article>
-        <Icon name="ph:palette" width="24" />
-        <div><h3>Print &amp; social</h3><p>Business cards, brochures, and social graphics that feel like your business.</p></div>
-      </article>
-      <article>
-        <Icon name="ph:flow-arrow" width="24" />
-        <div><h3>Practical AI</h3><p>Custom tools, assistants, and integrations built around the way you actually work.</p></div>
-      </article>
-    </div>
-  </section>
+  <h2>Langflow and Astra DB</h2>
+  <p>
+    I am a core maintainer of <a href="/projects/langflow">Langflow</a>, an open-source tool for
+    building AI agents by connecting components on a canvas (Figure 1). My current focus is its
+    support for the Model Context Protocol and the SDK, which lets teams manage flows from code.
+  </p>
+  <p class="side">
+    Langflow has more than 147,000 stars on GitHub. I have merged over 240 pull requests there.
+  </p>
+  <p>
+    I came to the project through DataStax, which bought Langflow in 2024 and became part of IBM
+    the following year. I also work on the <a href="/projects/astra-data-api">Astra DB Data API</a>
+    and its Python client, astrapy.
+  </p>
+  <figure class="figure">
+    <img
+      src="/img/home/langflow-flow-800.webp"
+      srcset="/img/home/langflow-flow-700.webp 700w, /img/home/langflow-flow-800.webp 800w, /img/home/langflow-flow.webp 1600w"
+      sizes={figureSizes}
+      width="1600"
+      height="820"
+      alt="A Langflow canvas with URL and calculator tools wired into an agent, which connects to a chat output."
+    />
+    <figcaption>
+      <b>Figure 1.</b> A small agent in Langflow. Two tools and a chat input feed the agent, and its
+      answer goes to the chat output.
+    </figcaption>
+  </figure>
 
-  <section id="studio-software" class="container-wide home-software" aria-labelledby="software-title">
-    <div class="home-section-heading home-section-heading--row">
-      <div>
-        <p class="eyebrow">JEStats software</p>
-        <h2 id="software-title">Better tools for the work behind the work.</h2>
-        <p class="home-section-lede">Open developer tools for connecting agents to data, finding the right skills, and making complex systems easier to work with.</p>
-      </div>
-      <a href="/projects" class="feature-project__link">All work <Icon name="ph:arrow-right" width="15" /></a>
-    </div>
-    <StudioSoftware />
-  </section>
+  <h2>Comparing bullets</h2>
+  <p>
+    A gun barrel leaves fine scratches on every bullet that passes through it, and a 3-D scan can
+    measure them. For my <a href="/phd">dissertation at Iowa State</a> I worked with Heike Hofmann
+    and Alicia Carriquiry on methods that line up the scratches from two bullets and score how
+    alike they are <a href="#ref-1">[1]</a>, including when the bullets are
+    damaged <a href="#ref-2">[2]</a>.
+  </p>
+  <p>
+    <a href="/projects/verity">Verity</a>, which I started in 2026, continues that research. It
+    compares scans of bullets and cartridge cases (Figure 2) and reports a likelihood ratio, so an
+    examiner can say how strong the evidence is.
+  </p>
+  <p class="side">
+    A likelihood ratio of 100 means the observed similarity is 100 times more probable if one gun
+    fired both bullets than if two different guns did.
+  </p>
+  <figure class="figure">
+    <img
+      src="/img/home/verity-surface-800.webp"
+      srcset="/img/home/verity-surface-700.webp 700w, /img/home/verity-surface-800.webp 800w, /img/home/verity-surface.webp 1600w"
+      sizes={figureSizes}
+      width="1600"
+      height="820"
+      loading="lazy"
+      alt="Two 3-D bullet surface scans, one above the other, beside two charts of their surface height."
+    />
+    <figcaption>
+      <b>Figure 2.</b> Two bullet surfaces lined up in <a href="/blog/bullet-lens">Bullet Lens</a>,
+      the scan viewer I wrote. The charts show surface height along one line across each.
+    </figcaption>
+  </figure>
 
-  <section class="container-wide proof-strip" aria-label="A short professional profile">
-    <div>
-      <p class="eyebrow">At IBM</p>
-      <p>Core Langflow maintainer. Building agent tooling used in production.</p>
-    </div>
-    <div>
-      <p class="eyebrow">Open source</p>
-      <p>Creator of Verity and Aeroza. Open, transparent, community-first.</p>
-    </div>
-    <div>
-      <p class="eyebrow">Statistical rigor</p>
-      <p>PhD in Statistics &amp; Computer Science. Forensic methods and reproducible analysis.</p>
-    </div>
-    <div>
-      <p class="eyebrow">At JEStats</p>
-      <p>Consulting and open developer tools. Built with my partner in Lake Stevens.</p>
-    </div>
-  </section>
+  <h2>Weather data</h2>
+  <p>
+    <a href="/projects/aeroza">Aeroza</a> is an API for live US weather radar (Figure 3). You can
+    query it by location, and it keeps a public record of how its forecasts compared with what the
+    weather did.
+  </p>
+  <figure class="figure">
+    <img
+      src="/img/home/aeroza-radar-800.webp"
+      srcset="/img/home/aeroza-radar-700.webp 700w, /img/home/aeroza-radar-800.webp 800w, /img/home/aeroza-radar.webp 1600w"
+      sizes={figureSizes}
+      width="1600"
+      height="820"
+      loading="lazy"
+      alt="A map of the United States with radar returns in blue and green."
+    />
+    <figcaption><b>Figure 3.</b> Radar reflectivity across the United States in Aeroza.</figcaption>
+  </figure>
 
-  <section id="selected-work" class="container-wide home-work">
-    <div class="home-section-heading">
-      <p class="eyebrow">Beyond the studio</p>
-      <h2>Systems built to hold up under scrutiny.</h2>
-    </div>
+  <h2>Consulting</h2>
+  <p>
+    My partner and I run <a href={SITE.studio.url}>JEStats</a> from Lake Stevens. We analyze data,
+    build and look after WordPress sites, design print and social graphics, and set up AI tools.
+    Every project starts with a written scope. To ask about one,
+    <a href={SITE.studio.contact}>use the form at jestats.io</a>.
+  </p>
 
-    <div class="feature-list">
-      {featured.map(({ project, index, label, responsiveHero, responsiveHeroSrcSet, description, caption }) => (
-        <article class="feature-project">
-          <div class="feature-project__index" aria-hidden="true">{index}</div>
-          <div class="feature-project__copy">
-            <p class="eyebrow">{label}</p>
-            <h3>{project.data.title}</h3>
-            <p class="feature-project__tagline">{project.data.tagline}</p>
-            <p>{description}</p>
-            <a href={`/projects/${project.id}`} class="feature-project__link">
-              Explore {project.data.title} <Icon name="ph:arrow-right" width="16" />
-            </a>
-          </div>
-          <figure class="feature-project__media">
-            <img
-              src={responsiveHero}
-              srcset={responsiveHeroSrcSet}
-              sizes="(max-width: 900px) calc(100vw - 5.5rem), 43rem"
-              alt={project.data.heroAlt ?? ''}
-              width="1600"
-              height="820"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>{caption}</figcaption>
-          </figure>
-        </article>
-      ))}
-    </div>
-  </section>
+  <h2>Positions and degrees</h2>
+  <div>
+    <table class="data-table">
+      <caption><b>Table 1.</b> Where I have worked and studied.</caption>
+      <thead>
+        <tr><th scope="col">Years</th><th scope="col">Position</th><th scope="col">Place</th></tr>
+      </thead>
+      <tbody>
+        {career.map(({ years, role, org }) => (
+          <tr><td>{years}</td><td>{role}</td><td>{org}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
-  <section class="container-wide supporting-work">
-    <p class="eyebrow">Also helping build</p>
-    <div class="supporting-work__grid">
-      {supporting.map(({ project, image, srcSet, sizes, alt, detail }) => (
-        <a href={`/projects/${project.id}`} class="supporting-project">
-          <div class:list={['supporting-project__image', project.id === 'astra-data-api' && 'is-logo']}>
-            <img src={image} srcset={srcSet} sizes={sizes} alt={alt} loading="lazy" decoding="async" />
-          </div>
-          <div>
-            <h3>{project.data.title}</h3>
-            <p>{detail}</p>
-            <span>Learn more <Icon name="ph:arrow-right" width="14" /></span>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
+  <h2>Recent writing</h2>
+  <ul>
+    {posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}`}>{post.data.title}</a>, {post.data.pubDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}
+      </li>
+    ))}
+  </ul>
 
-  <section class="container-wide home-writing">
-    <div class="home-section-heading home-section-heading--row">
-      <div>
-        <p class="eyebrow">From the desk</p>
-        <h2>Notes on evidence, agents, and uncertainty.</h2>
-      </div>
-      <a href="/blog" class="feature-project__link">All writing <Icon name="ph:arrow-right" width="15" /></a>
-    </div>
-    <ol class="writing-list">
-      {posts.map((post) => (
-        <li>
-          <a href={`/blog/${post.id}`}>
-            <div>
-              <h3>{post.data.title}</h3>
-              <p>{post.data.description}</p>
-            </div>
-            <div class="writing-list__meta">
-              <time datetime={post.data.pubDate.toISOString()}>
-                {post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}
-              </time>
-              <span>{post.data.tags[0] ?? 'notes'}</span>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="container-wide home-contact">
-    <div>
-      <p class="eyebrow">Let’s build something useful</p>
-      <h2>Have a project in mind?</h2>
-      <p>For data, websites, design, or AI consulting, reach out through JEStats. I’m also happy to talk about open-source tools and research.</p>
-      <a href={SITE.studio.contact} class="button button-primary">Start a conversation at JEStats <Icon name="ph:arrow-up-right" width="16" /></a>
-    </div>
-    <div class="home-contact__links">
-      <a href={`mailto:${SITE.email}`}><Icon name="ph:envelope-simple" width="18" /> {SITE.email}</a>
-      <a href={SITE.social.github}><Icon name="simple-icons:github" width="16" /> github.com/erichare</a>
-      <a href={SITE.social.linkedin}><Icon name="simple-icons:linkedin" width="16" /> LinkedIn</a>
-    </div>
-  </section>
+  <h2>References</h2>
+  <ol class="refs refs--numbered">
+    {references.map(({ data }, index) => (
+      <li id={`ref-${index + 1}`}>
+        <span>[{index + 1}]</span>
+        <span>
+          {citeAuthors(data.authors)}. <a href={data.url}>{data.title}</a>. <i>{data.venue}</i>, {data.year}.
+          {data.award && `${data.award}.`}
+        </span>
+      </li>
+    ))}
+  </ol>
+  <p><a href="/publications">All publications</a></p>
 </BaseLayout>
-
-<style>
-  .home-hero {
-    overflow: hidden;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .home-hero__inner {
-    position: relative;
-    display: grid;
-    min-height: 35rem;
-    align-items: center;
-    padding-block: 5rem 4rem;
-  }
-
-  .home-hero__copy {
-    position: relative;
-    z-index: 1;
-    max-width: 58rem;
-  }
-
-  .home-hero h1 {
-    max-width: 58rem;
-    margin-top: 1.2rem;
-    font-size: clamp(3.4rem, 6.6vw, 5.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.045em;
-  }
-
-  .home-hero h1 span {
-    color: var(--color-accent);
-  }
-
-  .home-hero__note {
-    margin-top: 1.5rem;
-    color: var(--color-fg-subtle);
-    font-size: 0.8rem;
-    line-height: 1.7;
-  }
-
-  .home-hero__lede {
-    max-width: 43rem;
-    margin-top: 1.65rem;
-    color: var(--color-fg-muted);
-    font-size: clamp(1.05rem, 2vw, 1.28rem);
-    line-height: 1.55;
-  }
-
-  .home-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.8rem;
-  }
-
-  .home-hero__art {
-    position: absolute;
-    top: 0;
-    right: -12rem;
-    width: min(70vw, 52rem);
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
-    opacity: 0.18;
-    filter: grayscale(1);
-    mix-blend-mode: multiply;
-    pointer-events: none;
-  }
-
-  :global(:root[data-theme='dark']) .home-hero__art {
-    filter: grayscale(1) invert(1);
-    opacity: 0.1;
-    mix-blend-mode: screen;
-  }
-
-  .proof-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem;
-    padding-block: 2.25rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .proof-strip p:last-child {
-    margin-top: 0.7rem;
-    color: var(--color-fg-muted);
-    font-size: 0.82rem;
-    line-height: 1.55;
-  }
-
-  .home-work,
-  .supporting-work,
-  .home-writing,
-  .home-software {
-    padding-block: 3.75rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .home-section-heading {
-    display: grid;
-    grid-template-columns: minmax(8rem, 0.25fr) minmax(0, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .home-section-heading h2 {
-    max-width: 45rem;
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    line-height: 1.12;
-  }
-
-  .home-studio {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 4rem;
-    padding-block: 4rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .home-studio h2 {
-    margin-top: 1rem;
-    font-size: clamp(2.1rem, 3.5vw, 3rem);
-    line-height: 1.15;
-  }
-
-  .home-studio__copy > p:not(.eyebrow),
-  .home-section-lede {
-    max-width: 43rem;
-    margin-top: 1rem;
-    color: var(--color-fg-muted);
-    font-size: 0.95rem;
-    line-height: 1.75;
-  }
-
-  .home-studio__copy .button {
-    margin-top: 1.5rem;
-  }
-
-  .studio-services {
-    display: grid;
-    border: 1px solid var(--color-border-muted);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    padding-inline: 1.5rem;
-  }
-
-  .studio-services article {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
-    padding-block: 1.25rem;
-  }
-
-  .studio-services article + article {
-    border-top: 1px solid var(--color-border-muted);
-  }
-
-  .studio-services :global(svg) {
-    color: var(--color-accent);
-  }
-
-  .studio-services h3 {
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .studio-services p {
-    margin-top: 0.45rem;
-    color: var(--color-fg-muted);
-    font-size: 0.88rem;
-    line-height: 1.65;
-  }
-
-  .feature-project {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(13rem, 0.52fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: stretch;
-    padding-block: 2rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .feature-project__index {
-    color: var(--color-accent);
-    font-family: var(--font-serif);
-    font-size: 2.2rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  .feature-project__copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-right: 1rem;
-  }
-
-  .feature-project h3 {
-    margin-top: 0.8rem;
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    line-height: 1;
-  }
-
-  .feature-project__tagline {
-    margin-top: 1rem;
-    color: var(--color-fg);
-    font-size: 0.9rem;
-    font-weight: 500;
-    line-height: 1.55;
-  }
-
-  .feature-project__copy > p:not(.eyebrow):not(.feature-project__tagline) {
-    margin-top: 0.8rem;
-    color: var(--color-fg-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-
-  .feature-project__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: auto;
-    padding-top: 1.2rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
-    color: var(--color-accent-strong);
-    font-size: 0.8rem;
-    font-weight: 550;
-  }
-
-  .feature-project__link:hover {
-    color: var(--color-accent);
-    border-bottom-color: var(--color-accent);
-  }
-
-  .feature-project__media img {
-    width: 100%;
-    aspect-ratio: 1.95 / 1;
-    object-fit: cover;
-    border: 1px solid var(--color-border-muted);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-elev);
-  }
-
-  .feature-project__media figcaption {
-    margin-top: 0.5rem;
-    color: var(--color-fg-subtle);
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    line-height: 1.45;
-  }
-
-  .supporting-work > .eyebrow {
-    margin-bottom: 1.25rem;
-  }
-
-  .supporting-work__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--color-border-muted);
-  }
-
-  .supporting-project {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 1.25rem;
-    padding: 1.25rem;
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .supporting-project:first-child {
-    border-right: 1px solid var(--color-border-muted);
-  }
-
-  .supporting-project:hover {
-    background: var(--color-accent-soft);
-  }
-
-  .supporting-project__image {
-    overflow: hidden;
-    align-self: stretch;
-    min-height: 6.5rem;
-    background: var(--color-bg-elev);
-  }
-
-  .supporting-project__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .supporting-project__image.is-logo {
-    display: grid;
-    place-items: center;
-    background: #111827;
-  }
-
-  .supporting-project__image.is-logo img {
-    width: 5rem;
-    height: 5rem;
-    object-fit: contain;
-  }
-
-  .supporting-project h3 {
-    font-size: 1.35rem;
-  }
-
-  .supporting-project p {
-    margin-top: 0.45rem;
-    color: var(--color-fg-muted);
-    font-size: 0.9rem;
-    line-height: 1.55;
-  }
-
-  .supporting-project span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 1rem;
-    color: var(--color-accent);
-    font-size: 0.75rem;
-    font-weight: 550;
-  }
-
-  .home-section-heading--row {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-
-  .home-section-heading--row > div h2 {
-    margin-top: 0.8rem;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-  }
-
-  .writing-list li {
-    border-bottom: 1px solid var(--color-border-muted);
-  }
-
-  .writing-list a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem;
-    align-items: center;
-    padding-block: 1.25rem;
-  }
-
-  .writing-list a:hover h3 {
-    color: var(--color-accent);
-  }
-
-  .writing-list h3 {
-    font-family: var(--font-sans);
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .writing-list p {
-    max-width: 48rem;
-    margin-top: 0.3rem;
-    color: var(--color-fg-muted);
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-
-  .writing-list__meta {
-    display: grid;
-    min-width: 9rem;
-    grid-template-columns: 1fr;
-    gap: 0.3rem;
-    text-align: right;
-    color: var(--color-fg-subtle);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .home-contact {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.6fr);
-    gap: 3rem;
-    align-items: center;
-    margin-top: 4.75rem;
-    padding: 2.75rem 3rem;
-    border-left: 4px solid var(--color-signal);
-    border-radius: var(--radius-md);
-    background: var(--color-accent-soft);
-  }
-
-  .home-contact h2 {
-    max-width: 42rem;
-    margin-top: 0.8rem;
-    font-size: clamp(2rem, 4vw, 3.3rem);
-    line-height: 1;
-  }
-
-  .home-contact p:not(.eyebrow) {
-    max-width: 42rem;
-    margin-top: 0.8rem;
-    color: var(--color-fg-muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  .home-contact__links {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .home-contact .button {
-    margin-top: 1.5rem;
-  }
-
-  .home-contact__links a {
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: 0.65rem;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-fg-muted);
-    font-size: 0.78rem;
-  }
-
-  .home-contact__links a:hover {
-    color: var(--color-accent);
-  }
-
-  @media (max-width: 900px) {
-    .home-studio {
-      gap: 2rem;
-    }
-    .home-hero__art {
-      right: -22rem;
-      width: 58rem;
-      opacity: 0.1;
-    }
-
-    .proof-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .feature-project {
-      grid-template-columns: 3rem minmax(0, 1fr);
-    }
-
-    .feature-project__media {
-      grid-column: 2;
-      margin-top: 0.5rem;
-    }
-
-    .supporting-work__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .supporting-project:first-child {
-      border-right: 0;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .home-hero__inner {
-      min-height: auto;
-      padding-block: 4.75rem 4rem;
-    }
-
-    .home-hero h1 {
-      font-size: clamp(2.5rem, 10vw, 3.8rem);
-    }
-
-    .home-hero__art {
-      right: -25rem;
-      width: 50rem;
-      opacity: 0.08;
-    }
-
-    .proof-strip {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .home-studio {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding-block: 3rem;
-    }
-
-    .home-section-heading,
-    .home-section-heading--row {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .feature-project {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-
-    .feature-project__media {
-      grid-column: 1;
-    }
-
-    .feature-project__copy {
-      padding-right: 0;
-    }
-
-    .feature-project__link {
-      margin-top: 0.25rem;
-    }
-
-    .supporting-project {
-      grid-template-columns: 1fr;
-      padding-inline: 0;
-    }
-
-    .supporting-project__image {
-      min-height: 10rem;
-    }
-
-    .writing-list a {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-
-    .writing-list__meta {
-      grid-template-columns: auto auto;
-      justify-content: start;
-      text-align: left;
-    }
-
-    .home-contact {
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
-      margin-top: 3.5rem;
-      padding: 2rem 1.5rem;
-    }
-  }
-</style>

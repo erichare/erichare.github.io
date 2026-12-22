@@ -1,24 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Section from '../components/Section.astro';
 
 const lastUpdated = new Date('2026-10-02T00:00:00Z');
 ---
 
 <BaseLayout title="Now" description="What Eric Hare is working on right now, updated periodically.">
-  <PageHeader
-    eyebrow="Now"
-    title="What I'm focused on right now."
-    lede="A page in the spirit of Derek Sivers' nownownow.com. A snapshot, not a résumé."
-  />
+  <PageHeader title="Now" lede="What I’m working on at the moment." />
+  <p class="side">
+    Updated {lastUpdated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+  </p>
 
-  <Section>
     <div class="prose-styled">
-      <p>
-        <em>Updated {lastUpdated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} from Lake Stevens, WA.</em>
-      </p>
-
       <h2>JEStats</h2>
       <ul>
         <li>
@@ -99,5 +92,4 @@ const lastUpdated = new Date('2026-10-02T00:00:00Z');
         <li>Unscoped projects. A written scope helps me give studio work and the day job at IBM the attention they need.</li>
       </ul>
     </div>
-  </Section>
 </BaseLayout>

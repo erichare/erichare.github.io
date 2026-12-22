@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { Icon } from 'astro-icon/components';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { marked } from 'marked';
@@ -19,46 +18,35 @@ const cvText = await fs.readFile(cvPath, 'utf8');
 // We strip both so we can render our own screen header, but keep them for the print copy.
 const lines = cvText.split('\n');
 const subtitleLine = lines.find((l) => l.includes('·')) ?? '';
-const bodyForScreen = cvText.replace(/^#\s.+\n/, '').replace(subtitleLine + '\n', '');
+const bodyForScreen = cvText
+  .replace(/^#\s.+\n/, '')
+  .replace(subtitleLine + '\n', '')
+  // Put each contact detail on its own line.
+  .replace(/\n(\*\*(?:Web|GitHub|LinkedIn)\*\*)/g, '  \n$1');
 const bodyForPrint = cvText.replace(/^#\s.+\n/, '');
 const htmlScreen = await marked.parse(bodyForScreen, { async: true });
 const htmlPrint = await marked.parse(bodyForPrint, { async: true });
 ---
 
-<BaseLayout title="Curriculum Vitae" description="Eric Hare — CV, publications, awards, and open-source work." >
+<BaseLayout title="CV" description="Eric Hare’s CV, with publications, awards and open-source work.">
   <div data-cv-page>
     <div class="page-header-on-screen">
-      <PageHeader
-        eyebrow="Curriculum Vitae"
-        title="Eric Hare"
-        lede={subtitleLine.replace(/\*\*/g, '')}
-      />
+      <PageHeader title="Curriculum vitae" lede={subtitleLine.replace(/\*\*/g, '')} />
 
-      <section class="container-wide pb-6 flex flex-wrap items-center gap-3 no-print">
-        <a href="/cv.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm border hover:border-[var(--color-border)] transition" style="border-color: var(--color-border-muted);">
-          <Icon name="ph:download-simple" width="14" /> Download PDF
-        </a>
-        <a href="https://github.com/erichare/erichare.github.io/blob/main/cv.md" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm" style="color: var(--color-fg-muted);">
-          <Icon name="simple-icons:github" width="14" /> Source on GitHub
-        </a>
-        <button
-          id="copy-cv"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm"
-          style="color: var(--color-fg-muted);"
-          data-cv-text={cvText}
-        >
-          <Icon name="ph:clipboard" width="14" /> Copy Markdown
-        </button>
-      </section>
+      <p class="link-row no-print">
+        <a href="/cv.pdf">Download as PDF</a>
+        <a href="https://github.com/erichare/erichare.github.io/blob/main/cv.md">Source on GitHub</a>
+        <button id="copy-cv" type="button" class="theme-toggle" data-cv-text={cvText}>Copy as Markdown</button>
+      </p>
     </div>
 
     <!-- Screen version (rich, styled) -->
-    <section class="container-wide pb-24 screen-only">
-      <article class="prose-styled max-w-3xl" set:html={htmlScreen} />
+    <section class="screen-only">
+      <article class="prose-styled" set:html={htmlScreen} />
     </section>
 
     <!-- Print version (clean, includes H1 + contact block) -->
-    <section class="print-only container-wide">
+    <section class="print-only">
       <h1>Eric Hare</h1>
       <p>{subtitleLine.replace(/\*\*/g, '')}</p>
       <article class="prose-styled" set:html={htmlPrint.replace(/<p>[^<]*·[^<]*<\/p>/, '')} />
@@ -80,9 +68,9 @@ const htmlPrint = await marked.parse(bodyForPrint, { async: true });
     const text = btn.dataset.cvText ?? '';
     try {
       await navigator.clipboard.writeText(text);
-      const original = btn.innerHTML;
-      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
-      setTimeout(() => { btn.innerHTML = original; }, 1500);
+      const original = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = original; }, 1500);
     } catch (err) { console.error(err); }
   });
 </script>
