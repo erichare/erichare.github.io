@@ -33,7 +33,15 @@ const figureSizes = '(max-width: 990px) calc(100vw - 2rem), 640px';
     </p>
   </div>
   <div class="side side--portrait">
-    <img class="portrait" src="/img/personal/personal-image.jpg" width="460" height="460" alt="Eric Hare" />
+    <img
+      class="portrait"
+      src="/img/personal/personal-image-360.webp"
+      srcset="/img/personal/personal-image-240.webp 240w, /img/personal/personal-image-360.webp 360w"
+      sizes="(max-width: 990px) 120px, 180px"
+      width="360"
+      height="360"
+      alt="Eric Hare"
+    />
   </div>
 
   <h2>Langflow and Astra DB</h2>
