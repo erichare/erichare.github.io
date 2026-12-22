@@ -1,7 +1,7 @@
 ---
 title: "Astra DB Data API"
 tagline: "The HTTP and JSON interface to Astra DB, used by Langflow and by astrapy, its Python client."
-summary: "Core work on the DOE team: Unstructured integration, portal ingestion backend, and the astrapy Python client."
+summary: "My work on the Astra DB Data API, including the astrapy Python client, the Unstructured integration and the ingestion backend of the Astra portal."
 role: "Software engineer"
 period: "Since December 2022, at DataStax and then IBM"
 stack: ["Python", "Java", "FastAPI", "Kubernetes", "Astra DB"]
@@ -16,39 +16,37 @@ links:
     href: "https://github.com/Unstructured-IO/unstructured"
 ---
 
-The Data API is the HTTP/JSON layer that sits in front of Astra DB — the document- and
-vector-friendly surface most developers actually use, whether directly or through our clients.
-I've been one of the primary contributors to the stack for several years — first at DataStax
-and now on IBM's **Developer and Operator Experience (DOE)** team — spanning the API itself, its
-clients, and the ingestion paths that feed it.
+The Data API is the HTTP and JSON layer in front of Astra DB. It works with documents and vectors, and
+it's how most developers use the database, whether directly or through one of our clients. I've been one
+of the primary contributors for several years, first at DataStax and now on IBM's **Developer and
+Operator Experience (DOE)** team. I work on the API itself, its clients and the ingestion paths that feed
+it.
 
 ## What I work on
 
-### astrapy — the Python client
-I'm an ongoing contributor to [**astrapy**](https://github.com/datastax/astrapy), the reference
-Python client for the Data API. It's what Langflow, notebooks, and most Python-side integrations
-use to talk to Astra DB: collections, vector search, hybrid lexical+vector queries, find/insert
-semantics, and the broader document CRUD surface. Maintaining a client that has to look idiomatic
-to Python users *and* track a moving API surface has been a useful exercise in API-versioning
-discipline.
+### astrapy, the Python client
+I'm an ongoing contributor to [**astrapy**](https://github.com/datastax/astrapy), the reference Python
+client for the Data API. Langflow, notebooks and most Python integrations use it to talk to Astra DB. It
+covers collections, vector search, hybrid lexical and vector queries, find and insert, and the other
+document operations. The client has to feel natural to Python users while the API underneath it keeps
+moving, which has been good practice in versioning an API.
 
 ### Unstructured integration
-I helped build and maintain the integration with [**Unstructured.io**](https://github.com/Unstructured-IO/unstructured)
-so that documents of every shape — PDFs, DOCX, scanned images, slide decks — can be parsed,
-chunked, embedded, and loaded straight into Astra DB. In practice this is the plumbing that
-turns "here's a folder of documents" into "here's a searchable, vectorised knowledge base" with
-no glue code on the user's side.
+I helped build and maintain the integration with
+[**Unstructured.io**](https://github.com/Unstructured-IO/unstructured). It parses, chunks and embeds
+documents such as PDFs, DOCX files, scanned images and slide decks, and loads them straight into
+Astra DB. You can start with a folder of documents and end up with a searchable knowledge base without
+writing any glue code.
 
 ### Portal ingestion backend
-The Astra portal's ingestion flow — pick a source, pick (or auto-pick) an embedding model, watch
-progress, get a usable collection at the end — is backed by services I contribute to heavily.
-Plenty of attention to failure modes: partial loads, rate limiting, credential rotation, and
-giving operators a legible story when something goes sideways at 3am.
+In the Astra portal you pick a source, pick an embedding model or let the portal pick one, watch the
+progress, and end up with a usable collection. I contribute heavily to the services behind that. A lot of
+the work is in the failures: partial loads, rate limiting, credential rotation, and giving operators a
+readable account of what happened when something breaks at 3am.
 
 ## What it taught me
 
-Data APIs are the rare project where every decision has to be right three times: at the wire
-level (how the JSON looks), at the client level (how it feels in Python), and at the storage
-level (how it behaves under real load). The project made me a much more disciplined API designer
-— the tax for getting a public endpoint wrong is paid in perpetuity by every customer and client
-library that touches it.
+Each decision in a data API has to be right at three levels: how the JSON looks on the wire, how the
+client feels in Python, and how the storage behaves under real load. This project made me a much more
+disciplined API designer. If you get a public endpoint wrong, every customer and every client library
+that touches it keeps paying for the mistake.
