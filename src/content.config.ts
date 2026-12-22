@@ -38,6 +38,7 @@ const projects = defineCollection({
       .default([]),
     hero: z.string().optional(),
     heroAlt: z.string().optional(),
+    heroCaption: z.string().optional(),
   }),
 });
 

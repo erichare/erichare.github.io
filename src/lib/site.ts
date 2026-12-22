@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'Eric Hare',
-  title: 'Eric Hare — Software Engineer & Statistician',
+  title: 'Eric Hare, software engineer and statistician',
   description:
-    'Software engineer, statistician, and JEStats co-founder. Practical consulting and open developer tools for data, websites, and AI. Core Langflow maintainer at IBM.',
+    'Eric Hare is a software engineer at IBM and a core maintainer of Langflow. He works on forensic statistics and runs JEStats, a consulting business in Lake Stevens, Washington.',
   studio: {
     name: 'JEStats',
     url: 'https://jestats.io/',
@@ -24,11 +24,11 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { href: 'https://jestats.io/', label: 'JEStats' },
-  { href: '/projects', label: 'Work' },
+  { href: '/projects', label: 'Projects' },
   { href: '/ai-plugins', label: 'AI plugins' },
   { href: '/phd', label: 'Research' },
   { href: '/blog', label: 'Writing' },
   { href: '/about', label: 'About' },
   { href: '/cv', label: 'CV' },
+  { href: 'https://jestats.io/', label: 'JEStats' },
 ] as const;

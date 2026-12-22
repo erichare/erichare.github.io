@@ -1,21 +1,16 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://erichare.me',
   trailingSlash: 'ignore',
+  // Astro 7's default ('jsx') drops line breaks next to tags, which joins words to links.
+  compressHTML: true,
   integrations: [
     mdx(),
     sitemap(),
-    icon({
-      include: {
-        lucide: ['*'],
-        'simple-icons': ['*'],
-      },
-    }),
   ],
   vite: {
     plugins: [tailwindcss()],
