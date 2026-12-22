@@ -49,11 +49,11 @@
     <g font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="14">
       <g>
         <rect x="74" y="298" width="116" height="32" rx="16" fill="#22d3ee" fill-opacity="0.08" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="132" y="319" text-anchor="middle" fill="#e2e8f0">AUC 0.98</text>
+        <text x="132" y="319" text-anchor="middle" fill="#e2e8f0">AUC 0.999</text>
       </g>
       <g>
         <rect x="200" y="298" width="110" height="32" rx="16" fill="#818cf8" fill-opacity="0.08" stroke="#818cf8" stroke-opacity="0.35"/>
-        <text x="255" y="319" text-anchor="middle" fill="#e2e8f0">Cllr 0.19</text>
+        <text x="255" y="319" text-anchor="middle" fill="#e2e8f0">Cllr 0.076</text>
       </g>
       <g>
         <rect x="320" y="298" width="206" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.16"/>

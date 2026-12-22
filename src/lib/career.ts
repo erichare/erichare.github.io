@@ -19,7 +19,7 @@ export const career = [
     role: 'Senior data scientist',
     org: 'Daisi Technology',
     detail:
-      'Built serverless Python functions for scientific computing and wrote most of the platform’s engineering blog.',
+      'Built serverless Python functions for scientific computing and wrote some of the platform’s engineering blog.',
   },
   {
     years: '2017–2021',

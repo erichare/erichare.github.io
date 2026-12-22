@@ -6,7 +6,7 @@ import PageHeader from '../../components/PageHeader.astro';
 const byId = new Map((await getCollection('projects')).map((project) => [project.id, project]));
 
 const groups = [
-  { title: 'Open source', ids: ['langflow', 'verity', 'aeroza', 'astra-data-api', 'ai-workbench'] },
+  { title: 'Open source', ids: ['langflow', 'verity', 'astra-data-api', 'ai-workbench'] },
   { title: 'JEStats tools', ids: ['astra-db-plugin', 'skillroute', 'codebase-mentor'] },
   { title: 'Earlier work', ids: ['daisi', 'omniacsdao'] },
 ].map(({ title, ids }) => ({
@@ -20,7 +20,7 @@ const groups = [
 
 <BaseLayout
   title="Projects"
-  description="Open-source software Eric Hare maintains or created, including Langflow, Verity and Aeroza, and developer tools from JEStats."
+  description="Open-source software Eric Hare maintains or created, including Langflow and Verity, and developer tools from JEStats."
 >
   <PageHeader
     title="Projects"
