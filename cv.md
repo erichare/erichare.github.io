@@ -66,6 +66,16 @@ research and forensic statistics.
   Designing Interactive Web Applications with Shiny*.
 - Helped start OmniacsDAO, which makes open-source tools for Numerai, Uniswap and Aave.
 
+### Senior Data Scientist, Omni Analytics Innovative Technologies Initiative (OAITI)
+*2017 to 2021, alongside Omni Analytics Group. Remote (Iowa).*
+
+- OAITI was the nonprofit arm of Omni Analytics Group. It helped universities and other nonprofits analyze
+  their data.
+- Built a Shiny app for exploring Jordan's 2018 National Teacher Survey, which covered 5,722 teachers.
+- Built an [open-source app](https://github.com/OAITI/bullying) that maps reported bullying in Iowa school
+  districts from public state data.
+- Was the point of contact on its IRS application for tax-exempt status, granted in 2018.
+
 ### Research Assistant, Teaching Assistant and Instructor, Iowa State University
 *August 2012 to May 2017. Ames, IA.*
 
