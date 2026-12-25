@@ -18,7 +18,7 @@ export const SITE = {
     github: 'https://github.com/erichare',
     linkedin: 'https://www.linkedin.com/in/eric-h-15280938/',
     scholar:
-      'https://scholar.google.com/citations?user=EHAreY8AAAAJ',
+      'https://scholar.google.com/citations?user=DuX6ECwAAAAJ',
     orcid: 'https://orcid.org/0000-0002-4277-3146',
   },
 } as const;
